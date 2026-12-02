@@ -67,16 +67,6 @@
    "sizes": null,
    "dims": "natural"
   },
-  "conteudo.figure.imagem": {
-   "label": "Figura — Imagem ",
-   "originalTag": "<img width=\"580\" height=\"699\" src=\"../../assets/wp-content/uploads/2026/09/scfv/coordenadora-soraya-veiga.jpg\" alt=\"Coordenadora Soraya Veiga\">",
-   "originalSrc": "/assets/wp-content/uploads/2026/09/scfv/coordenadora-soraya-veiga.jpg",
-   "originalAltDecoded": "Coordenadora Soraya Veiga",
-   "altEntities": {},
-   "widths": [],
-   "sizes": null,
-   "dims": "natural"
-  },
   "conteudo.final_visual.imagem": {
    "label": "Imagem final Ilustração — Imagem ",
    "originalTag": "<img width=\"1447\" height=\"1087\" src=\"../../assets/wp-content/uploads/2026/09/scfv/scfv-imagefinal.png.png\" alt=\"Imagem representativa das atividades do Serviço de Convivência e Fortalecimento de Vínculos do GDECOM.\" loading=\"lazy\">",

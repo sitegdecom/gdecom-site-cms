@@ -2007,17 +2007,6 @@
      "label": "Galeria — Imagem Img 5"
     },
     {
-     "path": "conteudo.figure.imagem",
-     "type": "image-object",
-     "label": "Figura — Imagem "
-    },
-    {
-     "path": "conteudo.figure.figcaption",
-     "type": "string",
-     "label": "Figura — Figcaption",
-     "required": true
-    },
-    {
      "path": "conteudo.final_visual.imagem",
      "type": "image-object",
      "label": "Imagem final Ilustração — Imagem "

@@ -210,14 +210,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 <style>
-/* Phase 4 (SCFV only): closing rhythm. The coordinator photo has only its own caption as related text, so it stays a standalone
-   figure (no new copy); only the spacing around it changes: gallery -> photo 52px, photo -> final image 48px (40/40 on phones).
+/* Phase 4 (SCFV only): closing rhythm. The coordinator photo was removed, so the final image follows the gallery directly,
+   keeping the spacing it had above it: 48px (40 on phones).
    Final image -> Instagram CTA -> Voltar -> gold band keep the shared phase-3 values (40 / 48 / 72). */
-main .scfv-gallery + .artigo-figure{margin-top:52px;}
-.programa-fim .artigo-content > .artigo-figure + .scfv-final-visual{margin-top:48px;}
+.programa-fim .artigo-content > .scfv-gallery + .scfv-final-visual{margin-top:48px;}
 @media (max-width:767px){
-	main .scfv-gallery + .artigo-figure{margin-top:40px;}
-	.programa-fim .artigo-content > .artigo-figure + .scfv-final-visual{margin-top:40px;}
+	.programa-fim .artigo-content > .scfv-gallery + .scfv-final-visual{margin-top:40px;}
 }
 </style>
 <style>
@@ -252,11 +250,6 @@ main .scfv-gallery + .artigo-figure{margin-top:52px;}
   <figure>{{i:conteudo.gallery.img_4}}</figure>
   <figure>{{i:conteudo.gallery.img_5}}</figure>
 </div>
-
-<figure class="artigo-figure">
-  {{i:conteudo.figure.imagem}}
-  <figcaption>{{t:conteudo.figure.figcaption}}</figcaption>
-</figure>
 
 <div class="scfv-final-visual">
   {{i:conteudo.final_visual.imagem}}

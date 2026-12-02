@@ -289,12 +289,10 @@ var ElementorProFrontendConfig = {"nonce":"5924684373","urls":{"assets":"..\/..\
 #gdecom-lightbox img{max-width:100%;max-height:80vh;border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.4);cursor:default;}
 #gdecom-lightbox .lightbox-close{position:absolute;top:20px;right:24px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 #gdecom-lightbox .lightbox-close:hover{background:rgba(255,255,255,.28);}
-#gdecom-lightbox figcaption{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-family:'Nunito Sans',Arial,sans-serif;font-size:14px;font-weight:700;}
 </style>
 <div id="gdecom-lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
 <button class="lightbox-close" type="button" aria-label="Fechar">&times;</button>
 <img src="" alt="">
-<figcaption></figcaption>
 </div>
 <script>
 (function(){
@@ -302,7 +300,6 @@ var targets = document.querySelectorAll('.artigo-img, .creche-gallery img, .scfv
 if(!targets.length) return;
 var lb = document.getElementById('gdecom-lightbox');
 var lbImg = lb.querySelector('img');
-var lbCap = lb.querySelector('figcaption');
 var closeBtn = lb.querySelector('.lightbox-close');
 var lastTrigger = null;
 var icon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -322,7 +319,6 @@ function openLb(){
 lastTrigger = wrap;
 lbImg.src = img.currentSrc || img.src;
 lbImg.alt = img.alt || '';
-lbCap.textContent = img.alt || '';
 lb.classList.add('is-open');
 closeBtn.focus();
 }

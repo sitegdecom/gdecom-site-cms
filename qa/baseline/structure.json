@@ -200,7 +200,7 @@
   ],
   "imgCount": 28,
   "srcsetCount": 14,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "historia": {
   "headings": [
@@ -265,7 +265,7 @@
   ],
   "imgCount": 8,
   "srcsetCount": 2,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "fale": {
   "headings": [
@@ -325,7 +325,7 @@
   ],
   "imgCount": 7,
   "srcsetCount": 2,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "creche": {
   "headings": [
@@ -401,7 +401,7 @@
   ],
   "imgCount": 21,
   "srcsetCount": 2,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "volei": {
   "headings": [
@@ -482,7 +482,7 @@
   ],
   "imgCount": 9,
   "srcsetCount": 2,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "arte": {
   "headings": [
@@ -563,7 +563,7 @@
   ],
   "imgCount": 9,
   "srcsetCount": 2,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "atendimento": {
   "headings": [
@@ -682,7 +682,7 @@
   ],
   "imgCount": 15,
   "srcsetCount": 9,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "parcerias": {
   "headings": [
@@ -761,7 +761,7 @@
   ],
   "imgCount": 9,
   "srcsetCount": 3,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "maior-cuidado": {
   "headings": [
@@ -864,7 +864,7 @@
   ],
   "imgCount": 14,
   "srcsetCount": 7,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "projetos": {
   "headings": [
@@ -945,7 +945,7 @@
   ],
   "imgCount": 9,
   "srcsetCount": 3,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "qualificacao": {
   "headings": [
@@ -1042,7 +1042,7 @@
   ],
   "imgCount": 14,
   "srcsetCount": 8,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "scfv": {
   "headings": [
@@ -1109,7 +1109,6 @@
    "../../assets/wp-content/uploads/2026/05/logo-branca-gdecom-1024x570.png",
    "../../assets/wp-content/uploads/2026/05/logo-branca-gdecom-400.webp",
    "../../assets/wp-content/uploads/2026/05/logo-branca-gdecom-600.webp",
-   "../../assets/wp-content/uploads/2026/09/scfv/coordenadora-soraya-veiga.jpg",
    "../../assets/wp-content/uploads/2026/09/scfv/scfv-atelie.jpg",
    "../../assets/wp-content/uploads/2026/09/scfv/scfv-caminhada.jpg",
    "../../assets/wp-content/uploads/2026/09/scfv/scfv-dinamica.jpg",
@@ -1134,9 +1133,9 @@
    "../../qualificacao-menu-144.webp",
    "../../scfv-menu-144.webp"
   ],
-  "imgCount": 16,
+  "imgCount": 15,
   "srcsetCount": 2,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "transparencia": {
   "headings": [
@@ -1199,7 +1198,7 @@
   ],
   "imgCount": 9,
   "srcsetCount": 2,
-  "robots": "noindex, nofollow"
+  "robots": null
  },
  "privacidade": {
   "headings": [
@@ -1271,6 +1270,6 @@
   ],
   "imgCount": 7,
   "srcsetCount": 2,
-  "robots": "noindex, nofollow"
+  "robots": null
  }
 }

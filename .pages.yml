@@ -2718,34 +2718,6 @@ content:
                     required: true
                     description: 'Obrigatório. Descreva em uma frase o que aparece na foto, por exemplo: "Crianças pintando um painel no pátio". Ajuda quem usa leitor de tela.'
             description: Troque as fotos sem mudar a quantidade.
-          - name: figure
-            label: Foto com legenda
-            type: object
-            fields:
-              - name: imagem
-                label: Imagem
-                type: object
-                fields:
-                  - name: imagem
-                    label: Imagem
-                    type: image
-                    required: true
-                    description: 'Envie uma foto em JPG, PNG ou WebP, com até 12 MB. Não precisa diminuir nem converter a foto: o site prepara tudo sozinho.'
-                    options:
-                      extensions:
-                        - jpg
-                        - jpeg
-                        - png
-                        - webp
-                  - name: texto_alternativo
-                    label: Texto alternativo (descrição da imagem)
-                    type: string
-                    required: true
-                    description: 'Obrigatório. Descreva em uma frase o que aparece na foto, por exemplo: "Crianças pintando um painel no pátio". Ajuda quem usa leitor de tela.'
-              - name: figcaption
-                label: Legenda
-                type: string
-                required: true
           - name: final_visual
             label: Ilustração final
             type: object
