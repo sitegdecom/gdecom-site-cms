@@ -11,11 +11,11 @@
 <meta property="og:title" content="{{a:seo.titulo_social}}" />
 <meta property="og:description" content="{{a:seo.descricao}}" />
 <meta property="og:type" content="article" />
-<meta property="og:image" content="../../assets/wp-content/uploads/2026/05/ChatGPT-Image-2-de-mai.-de-2026-19_03_52.png" />
+<meta property="og:image" content="../../assets/wp-content/uploads/2026/05/ChatGPT-Image-2-de-mai.-de-2026-19_03_52-og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{a:seo.titulo_social}}" />
 <meta name="twitter:description" content="{{a:seo.descricao}}" />
-<meta name="twitter:image" content="../../assets/wp-content/uploads/2026/05/ChatGPT-Image-2-de-mai.-de-2026-19_03_52.png" />
+<meta name="twitter:image" content="../../assets/wp-content/uploads/2026/05/ChatGPT-Image-2-de-mai.-de-2026-19_03_52-og.jpg" />
 <style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
@@ -216,7 +216,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 <div class="elementor-element elementor-element-6e0038e e-flex e-con-boxed e-con e-parent" data-id="6e0038e" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
 					<div class="e-con-inner">
-					<img loading="lazy" decoding="async" class="e-image-base e-6338991-018041c" data-interaction-id="6338991" data-e-type="widget" data-id="6338991" id="83" src="../../assets/wp-content/uploads/2026/05/logo-branca-gdecom-1024x570.png" width="1376" height="766" srcset="../../assets/wp-content/uploads/2026/05/logo-branca-gdecom-400.webp 400w, ../../assets/wp-content/uploads/2026/05/logo-branca-gdecom-600.webp 600w" sizes="200px" alt=""/>					<p class="paragrafosimples e-76c30ee-06279c7 e-paragraph-base" data-interaction-id="76c30ee" data-e-type="widget" data-id="76c30ee">{{s:rodape_texto}} | CNPJ {{s:cnpj}} | <a class="footer-privacidade" href="../../politica-de-privacidade/index.html">Política de Privacidade</a> </p>
+					<img loading="lazy" decoding="async" class="e-image-base e-6338991-018041c" data-interaction-id="6338991" data-e-type="widget" data-id="6338991" id="83" src="../../assets/wp-content/uploads/2026/05/logo-branca-gdecom-1024x570.png" width="1376" height="766" srcset="../../assets/wp-content/uploads/2026/05/logo-branca-gdecom-400.webp 400w, ../../assets/wp-content/uploads/2026/05/logo-branca-gdecom-600.webp 600w" sizes="200px" alt=""/>{{x:rodape_nav}}					<p class="paragrafosimples e-76c30ee-06279c7 e-paragraph-base" data-interaction-id="76c30ee" data-e-type="widget" data-id="76c30ee">{{s:rodape_texto}} | CNPJ {{s:cnpj}} | <a class="footer-privacidade" href="../../politica-de-privacidade/index.html">Política de Privacidade</a> </p>
 					</div>
 				</div>
 				</div>
@@ -283,7 +283,7 @@ var ElementorProFrontendConfig = {"nonce":"5924684373","urls":{"assets":"..\/..\
 .creche-gallery .zoom-wrap,.scfv-gallery .zoom-wrap{display:block;width:100%;height:100%;}
 .zoom-badge{position:absolute;right:10px;bottom:10px;background:rgba(6,59,122,.82);color:#fff;font-family:'Nunito Sans',Arial,sans-serif;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.18);display:flex;align-items:center;gap:5px;white-space:nowrap;z-index:2;}
 .zoom-badge svg{width:13px;height:13px;flex:none;}
-@media (max-width:480px){.zoom-badge{font-size:10.5px;padding:5px 9px;right:8px;bottom:8px;gap:4px;}.zoom-badge svg{width:11px;height:11px;}}
+@media (max-width:480px){.zoom-badge{font-size:13px;padding:6px 11px;right:8px;bottom:8px;gap:5px;}.zoom-badge svg{width:13px;height:13px;}}
 #gdecom-lightbox{position:fixed;inset:0;background:rgba(3,32,73,.92);z-index:99999;display:none;align-items:center;justify-content:center;padding:50px 20px;cursor:zoom-out;}
 #gdecom-lightbox.is-open{display:flex;}
 #gdecom-lightbox img{max-width:100%;max-height:80vh;border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.4);cursor:default;}
@@ -317,7 +317,7 @@ badge.innerHTML = icon + 'Clique para ampliar';
 wrap.appendChild(badge);
 function openLb(){
 lastTrigger = wrap;
-lbImg.src = img.currentSrc || img.src;
+lbImg.src = img.dataset.full || img.currentSrc || img.src;
 lbImg.alt = img.alt || '';
 lb.classList.add('is-open');
 closeBtn.focus();

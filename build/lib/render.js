@@ -74,10 +74,38 @@ async function render(template, meta, content, ctx) {
 	return template.replace(/\{\{([a-z]):([^}]+)\}\}/g, (whole) => values.get(whole));
 }
 
+// Footer navigation shown on every page (2026-12-02): institutional pages plus the projects/articles that otherwise are only
+// reachable from cards on the Home. An article link is left out if that article no longer exists in content/artigos/, so
+// deleting an article in Pages CMS never breaks the build.
+const FOOTER_NAV = [
+	{ titulo: 'Institucional', links: [
+		{ texto: 'Início', href: 'index.html' },
+		{ texto: 'Nossa história', href: 'historia/index.html' },
+		{ texto: 'Fale com a gente', href: 'fale-com-a-gente/index.html' },
+		{ texto: 'Transparência', href: 'transparencia/index.html' }
+	] },
+	{ titulo: 'Projetos e artigos', links: [
+		{ texto: 'Vôlei', href: 'servico-de-convivencia/volei/index.html' },
+		{ texto: 'Arte e transformação social', artigo: 'arte-como-caminho-de-pertencimento-e-transformacao-social' },
+		{ texto: 'Parcerias em rede', artigo: 'parcerias-que-geram-transformacao-o-trabalho-do-gdecom-em-rede' },
+		{ texto: 'Projetos com impacto social', artigo: 'projetos-com-impacto-social-parcerias-que-fortalecem-comunidades' }
+	] }
+];
+function footerNav(prefix, articles) {
+	const cols = FOOTER_NAV.map((g, i) => {
+		const items = g.links
+			.filter((l) => !l.artigo || articles[l.artigo])
+			.map((l) => `<li><a href="${prefix}${l.artigo ? 'artigos/' + l.artigo + '/index.html' : l.href}">${H.encodeText(l.texto)}</a></li>`);
+		return `<div class="rodape-nav-col"><p class="rodape-nav-titulo" id="rodape-nav-${i}">${H.encodeText(g.titulo)}</p><ul aria-labelledby="rodape-nav-${i}">${items.join('')}</ul></div>`;
+	});
+	return `<nav class="rodape-nav" aria-label="Rodapé">${cols.join('')}</nav>`;
+}
+
 function computed(key, meta, content, ctx) {
 	const { site, articles, errors, prefix } = ctx;
 	if (key === 'tel') return telHref(site);
 	if (key === 'maps') return 'https://www.google.com/maps?q=' + mapsQuery(site);
+	if (key === 'rodape_nav') return footerNav(prefix, articles);
 	if (key === 'og_image') return toRel(get(content, 'imagem.imagem') || '', prefix);
 	// link to an image field's uploaded file (e.g. "open the report in full size")
 	if (key.startsWith('src:')) return H.encodeAttr(toRel(get(content, key.slice(4) + '.imagem') || '', prefix));
