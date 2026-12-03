@@ -16,7 +16,7 @@ const GROUPS = {
 	qualificacao: 'Qualificação Profissional', scfv: 'SCFV', projetos: 'Projetos em destaque', volei: 'Vôlei', conecsons: 'CONECSONS-CRJ', parcerias: 'Seção Parcerias',
 	vozes: 'Cartões de artigos (Parcerias)', transparencia: 'Seção Transparência', documentos: 'Cartões (Documentos Institucionais, Relatórios, Prestação de Contas)',
 	documentos_institucionais: 'Documentos Institucionais', relatorios: 'Relatórios', relatorio: 'Relatório publicado', prestacao_de_contas: 'Prestação de Contas', galeria: 'Galeria de fotos (carrossel)', fotos: 'Fotos do carrossel', chamada_historia: 'Faixa com foto (Nossa história)',
-	contato: 'Contato', conteudo: 'Conteúdo da página', chamada: 'Botão final', cartoes: 'Cartões de contato', formulario: 'Formulário', chamada_final: 'Chamada final',
+	contato: 'Contato', conteudo: 'Conteúdo da página', chamada: 'Botão final', cartoes: 'Cartões de contato', formulario: 'Contato direto (e-mail e telefone)', chamada_final: 'Chamada final',
 	imagem_principal: 'Imagem principal', gallery: 'Galeria de fotos', pillars: 'Pilares', dimensions: 'Dimensões', pair: 'Destaques lado a lado',
 	final_visual: 'Ilustração final', cta: 'Caixa de contato', figure: 'Foto com legenda', split_text: 'Bloco de texto', endereco: 'Endereço'
 };

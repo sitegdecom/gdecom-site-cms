@@ -673,13 +673,13 @@
     {
      "path": "formulario.titulo",
      "type": "string",
-     "label": "Formulário — título",
+     "label": "Contato direto — título",
      "required": true
     },
     {
      "path": "formulario.explicacao",
      "type": "text",
-     "label": "Formulário — texto explicativo",
+     "label": "Contato direto — texto explicativo",
      "required": true
     },
     {

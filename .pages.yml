@@ -710,7 +710,7 @@ content:
             type: string
             required: true
       - name: formulario
-        label: Formulário
+        label: Contato direto (e-mail e telefone)
         type: object
         fields:
           - name: titulo
