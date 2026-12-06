@@ -10,11 +10,10 @@ Este guia é para a equipe do GDECOM. Não é preciso saber programar, usar term
 ## O que dá para editar
 | Área | O que se edita |
 |---|---|
-| **Página inicial** | Mensagem principal, "Quem somos", textos e fotos dos 5 cartões de programas, projetos em destaque, os 2 cartões de artigos, as 8 fotos do carrossel (com legenda), a faixa "Nossa história" e os textos do contato |
 | **Artigos** | Artigos existentes e **novos artigos** |
 | **Programa — …** (5 programas) | Topo da página, textos, blocos de texto e imagem, galerias, ilustração final, WhatsApp/Instagram do programa |
 | **Nossa história / Fale com a gente / Vôlei** | Textos e imagens dessas páginas |
-| **Transparência** | Página de documentos institucionais, relatórios e prestação de contas: introdução e o texto de cada seção. Quando houver documentos, liste-os na seção certa com o link para o arquivo. Os 3 cartões da página inicial (seção "Prestação de Contas") levam a essas seções |
+| **Transparência** | Página de documentos institucionais, relatórios e prestação de contas: introdução e o texto de cada seção. Quando houver documentos, liste-os na seção certa com o link para o arquivo. Os 3 itens da página inicial (seção "Transparência") levam a essas seções |
 
 ## Editar um texto
 1. Abra a área desejada, altere o campo e clique em **Salvar**.
@@ -32,11 +31,11 @@ Este guia é para a equipe do GDECOM. Não é preciso saber programar, usar term
 2. Preencha: **Título**, **Chamada acima do título**, **Frase de destaque**, **Imagem principal** + texto alternativo e o **Texto do artigo**.
 3. O endereço da página é criado a partir do título no momento da criação (letras minúsculas, sem acento, com hífens). **Depois de publicado, não mude o endereço**: links antigos deixariam de funcionar.
 4. "Busca e compartilhamento" é opcional: em branco, o site usa o título e a frase de destaque.
-5. **Um artigo novo não aparece sozinho na página inicial.** Para isso, abra **Página inicial → Cartões de artigos** e escolha-o em um dos 2 cartões. Sem essa escolha, ele fica acessível apenas pelo link direto.
+5. **Um artigo novo não aparece sozinho na página inicial.** Para colocá-lo lá, peça à administração do site. Até isso, ele fica acessível apenas pelo link direto.
 
 ## Se o site não atualizar
 O site confere tudo antes de publicar. Se faltar algo obrigatório (por exemplo, um texto alternativo ou uma imagem que não abre), a publicação é interrompida e **o site continua no ar como estava**. Corrija o campo indicado e salve de novo, ou peça ajuda ao administrador.
 
 ## O que não aparece no CMS (de propósito)
-Layout, cores, menu, rodapé, códigos, Política de Privacidade, página de erro, títulos e descrições de busca das páginas e configurações técnicas ficam protegidos.
+A **página inicial** (por enquanto, mudanças nela são feitas pela administração do site), layout, cores, menu, rodapé, códigos, Política de Privacidade, página de erro, títulos e descrições de busca das páginas e configurações técnicas ficam protegidos.
 Os **dados institucionais** (CNPJ, razão social, endereço, telefone, e-mail, Instagram e texto do rodapé) também não aparecem no CMS: para mudar algum deles, peça à administração do site.

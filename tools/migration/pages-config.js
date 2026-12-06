@@ -153,7 +153,8 @@ function nest(fields, data) {
 const entry = (name, lbl, file, description) => ({ name, label: lbl, description, type: 'file', path: file, format: 'json',
 	fields: nest(schema[file].fields, JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'))) });
 const content = [
-	entry('home', 'Página inicial', 'content/home.json', 'Textos, cartões, fotos do carrossel e chamadas da página inicial. Os cartões "Vozes" mostram os artigos escolhidos aqui.'),
+	// The Home (content/home.json) is not listed while its new layout is static HTML (templates/index.html).
+	// Only its hidden SEO block is still read from content/home.json; reconnecting the Home to the CMS is a later step.
 	entry('pagina-historia', 'Nossa história', 'content/historia.json', 'Textos e imagens da página Nossa história.'),
 	entry('pagina-contato', 'Fale com a gente', 'content/contato.json', 'Textos da página de contato. Endereço, telefone, e-mail e Instagram são dados institucionais e só podem ser alterados pela administração do site.'),
 	entry('pagina-volei', 'Vôlei', 'content/volei.json', 'Textos e imagens da página do projeto de Vôlei.'),
@@ -165,7 +166,7 @@ const content = [
 	entry('programa-scfv', 'Programa — SCFV', 'content/programas/scfv.json', 'Textos, imagens e galeria da página do SCFV.'),
 	{
 		name: 'artigos', label: 'Artigos', type: 'collection', path: 'content/artigos', format: 'yaml-frontmatter',
-		description: 'Artigos do site. Para criar um novo, clique em "Adicionar". O endereço da página é criado a partir do título e não deve ser alterado depois. Um artigo só aparece na página inicial quando é escolhido em um dos cartões "Vozes" (Página inicial → Cartões de artigos).',
+		description: 'Artigos do site. Para criar um novo, clique em "Adicionar". O endereço da página é criado a partir do título e não deve ser alterado depois. Um artigo novo não aparece sozinho na página inicial: peça à administração do site para colocá-lo lá.',
 		filename: { template: '{primary}.md', field: 'create' },
 		view: { primary: 'titulo', fields: ['titulo', 'chamada'] },
 		fields: [
