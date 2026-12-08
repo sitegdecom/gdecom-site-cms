@@ -18,9 +18,7 @@
 <meta name="twitter:description" content="{{a:seo.descricao}}" />
 <meta name="twitter:image" content="assets/wp-content/uploads/2026/09/hero-familia-v2.jpg" />
 <link rel="preload" as="image" type="image/webp" href="assets/gdecom/home/hero-familia.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+{{p:cabeca}}
 <style>
 body{margin:0;background:#FBF7EC;color:#1D2B44;font-family:'Nunito Sans',system-ui,sans-serif}
 a{color:#063B7A}a:hover{color:#032049}
@@ -38,21 +36,17 @@ h1,h2,h3{font-family:'Alegreya',Georgia,serif;margin:0;line-height:1.1;color:#03
 .fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:14px}
 .fotos figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:#E9E1CC}.fotos img{width:100%;height:100%;object-fit:cover;display:block}
 .fotos figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:13.5px;color:#fff;background:linear-gradient(180deg,rgba(3,32,73,0),rgba(3,32,73,.8))}
-.navl{display:flex;gap:4px;list-style:none;margin:0;padding:0}.navl a{display:block;padding:10px 12px;text-decoration:none;font-weight:700;color:#FFFFFF;border-radius:8px}.navl a:hover{background:rgba(255,255,255,.14);color:#FFD21F}
-.burger,.barra-cel{display:none}
-.footer-privacidade{color:#C9D6EA}
 .flutua{animation:flutua 5s ease-in-out infinite}.flutua2{animation:flutua 6.5s ease-in-out -2s infinite}@keyframes flutua{50%{transform:translateY(-14px) rotate(8deg)}}
 .gira{animation:gira 18s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
 .fita{background:#FFD21F;border-top:2px solid #032049;border-bottom:2px solid #032049;overflow:hidden;padding:14px 0}.fita-t{display:flex;gap:26px;width:max-content;align-items:center;animation:corre 32s linear infinite;font:800 clamp(20px,2.2vw,28px) 'Alegreya',Georgia,serif;color:#032049;text-transform:uppercase}.fita:hover .fita-t{animation-play-state:paused}@keyframes corre{to{transform:translateX(-50%)}}
 .pol{transition:transform .35s}.pol:hover{transform:rotate(-2deg) scale(1.03);z-index:2}.pol:nth-child(even):hover{transform:rotate(2deg) scale(1.03)}
 .cz{transition:transform .25s}.cz:hover{transform:translateY(-6px)}.cz:hover .st{transform:rotate(72deg) scale(1.2)}.st{transition:transform .4s}
 .tl:hover .pop{transform:scale(1) rotate(0)}.pop{position:absolute;top:16px;right:16px;transform:scale(0) rotate(-90deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-@media (max-width:980px){.navl,.topo-bt{display:none !important}.burger{display:inline-flex}.cols>*{grid-column:1/-1 !important}.mos{grid-template-columns:repeat(2,minmax(0,1fr))}.fotos{grid-template-columns:repeat(2,minmax(0,1fr))}.linha{grid-template-columns:1fr !important}.ap{grid-template-columns:1fr !important}}
-@media (max-width:640px){.mos{grid-template-columns:1fr;grid-auto-rows:190px}.tl{grid-column:auto !important}.barra-cel{display:grid}.w{padding:0 20px}.rod{grid-template-columns:1fr !important}body{padding-bottom:70px}}
+@media (max-width:980px){.cols>*{grid-column:1/-1 !important}.mos{grid-template-columns:repeat(2,minmax(0,1fr))}.fotos{grid-template-columns:repeat(2,minmax(0,1fr))}.linha{grid-template-columns:1fr !important}.ap{grid-template-columns:1fr !important}}
+@media (max-width:640px){.mos{grid-template-columns:1fr;grid-auto-rows:190px}.tl{grid-column:auto !important}.w{padding:0 20px}}
 @media (prefers-reduced-motion:reduce){.grande,.flutua,.flutua2,.gira,.fita-t{animation:none}.pol:hover,.cz:hover{transform:none}.bt:hover,.tl:hover img{transform:none}}
 
 .pular{position:absolute;left:-9999px;top:8px;z-index:50;background:#FFD21F;color:#032049;padding:10px 14px;border-radius:8px;font-weight:800}.pular:focus{left:12px}
-.menu-cel{display:none}.menu-cel.aberto{display:block}
 .aba{font:700 14px 'Nunito Sans',sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;border:1.5px solid #032049;background:transparent;color:#032049;min-height:40px}.aba[aria-pressed="true"]{background:#032049;color:#FFFDF7}
 .tl{background:#032049}.tl.grande{grid-column:span 2;grid-row:span 2;order:-1}.tl.largo{grid-column:span 2}
 a:focus-visible,button:focus-visible{outline:3px solid #FFD21F;outline-offset:3px}
@@ -62,48 +56,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #FFD21F;outline-offset:3p
 <div style="width: 100%; background: #FBF7EC; overflow-x: clip">
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="est-a" viewBox="0 0 40 44"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></symbol><symbol id="est-b" viewBox="0 0 40 44"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></symbol></defs></svg>
-<!-- Cabeçalho fixo -->
-<header style="position: sticky; top: 0; z-index: 20">
-  <div style="background: #063B7A">
-  <div class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px">
-    <a href="#topo" style="display: flex; align-items: center; background: #FFFFFF; border-radius: 40px; padding: 6px 16px; box-shadow: 0 6px 18px rgba(0,0,0,.18)"><img width="441" height="253" src="assets/gdecom/home/logo-gdecom.png" alt="GDECOM — Grupo de Desenvolvimento Comunitário" style="height: 50px; width: auto; display: block"></a>
-    <nav aria-label="Principal" style="display: flex; align-items: center; gap: 10px">
-      <ul class="navl">
-        <li><a href="#programas">Programas</a></li>
-        <li><a href="historia/index.html">Nossa história</a></li>
-        <li><a href="#vida">Fotos</a></li>
-        <li><a href="#apoiar">Como apoiar</a></li>
-        <li><a href="fale-com-a-gente/index.html">Contato</a></li>
-      </ul>
-      <a class="bt topo-bt" href="#programas" style="padding: 11px 18px; font-size: 15px; border: 2px solid rgba(255,255,255,.8); color: #FFFFFF">Quero participar</a>
-      <a class="bt topo-bt" href="#apoiar" style="padding: 11px 20px; font-size: 15px; background: #FFD21F; color: #032049">Quero apoiar ★</a>
-      <button type="button" class="burger menu-btn" aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir menu" style="align-items: center; gap: 8px; background: #FFD21F; color: #032049; border: 0; border-radius: 999px; padding: 12px 18px; font: 800 15px 'Nunito Sans', sans-serif; cursor: pointer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu
-      </button>
-    </nav>
-  </div>
-  </div>
-  <div id="menu-cel" class="menu-cel" style="border-top: 1px solid #E6DDC6; background: #FFFDF7">
-      <div class="w" style="display: flex; flex-direction: column; padding-top: 10px; padding-bottom: 22px">
-        <a href="#programas" style="padding: 14px 0; border-bottom: 1px solid #EDE5D0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Programas</a>
-        <a href="historia/index.html" style="padding: 14px 0; border-bottom: 1px solid #EDE5D0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Nossa história</a>
-        <a href="#vida" style="padding: 14px 0; border-bottom: 1px solid #EDE5D0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Fotos</a>
-        <a href="#apoiar" style="padding: 14px 0; border-bottom: 1px solid #EDE5D0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Como apoiar</a>
-        <a href="fale-com-a-gente/index.html" style="padding: 14px 0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Contato</a>
-      </div>
-    </div>
-  <div aria-hidden="true" style="position: relative; height: 36px; pointer-events: none">
-    <svg viewBox="0 0 1280 36" preserveAspectRatio="none" style="display: block; width: 100%; height: 36px; margin-top: -1px"><path d="M0 0H1280V10C1120 36 960 34 800 18S480 0 320 16 120 36 0 14Z" fill="#063B7A"></path><path d="M0 14C120 36 240 36 320 16S640 0 800 18 1120 36 1280 10" fill="none" stroke="#FFD21F" stroke-width="5" vector-effect="non-scaling-stroke"></path></svg>
-    <svg class="flutua2" width="36" height="40" viewBox="0 0 40 44" aria-hidden="true" style="position: absolute; left: 18%; top: -14px"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></svg>
-    <svg class="flutua2" width="30" height="33" viewBox="0 0 40 44" aria-hidden="true" style="position: absolute; left: 47%; top: -18px; animation-delay: -1s"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></svg>
-    <svg class="flutua2" width="36" height="40" viewBox="0 0 40 44" aria-hidden="true" style="position: absolute; left: 76%; top: -4px; animation-delay: -3s"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></svg>
-  </div>
-</header>
+{{p:cabecalho}}
 
 <main id="conteudo">
 <!-- Topo -->
-<section id="topo" style="padding: 40px 0 80px; margin-top: -36px; position: relative; overflow: hidden">
+<section id="topo" style="padding: 40px 0 80px; position: relative; overflow: hidden">
   <svg class="gira" width="300" height="330"  aria-hidden="true" style="position: absolute; left: -120px; bottom: -110px; opacity: .14" viewBox="0 0 40 44"><use href="#est-a"></use></svg>
   <div class="w cols" style="align-items: end; row-gap: 40px">
     <div style="grid-column: 1 / span 6">
@@ -257,47 +214,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #FFD21F;outline-offset:3p
 </section>
 
 </main>
-<!-- Rodapé -->
-<footer style="background: #032049; color: #C9D6EA; padding: 60px 0 26px; font-size: 15px">
-  <div class="w">
-    <div class="rod" style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px">
-      <div>
-        <a href="#topo" style="display: inline-block; background: #FFFDF7; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px"><img width="441" height="253" src="assets/gdecom/home/logo-gdecom.png" alt="GDECOM — Grupo de Desenvolvimento Comunitário" loading="lazy" style="display: block; height: 72px; width: auto"></a>
-        <p style="margin: 0; line-height: 1.6">Grupo de Desenvolvimento Comunitário. Organização da Sociedade Civil sem fins lucrativos, em Belo Horizonte desde 1980.</p>
-      </div>
-      <div><p style="margin: 0 0 12px; font-weight: 800; color: #FFFDF7">Programas</p><p style="margin: 0; line-height: 2"><a href="programas/creche-educacao-infantil/index.html" style="color: #C9D6EA">Creche Patatí-Patatá</a><br><a href="artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html" style="color: #C9D6EA">Atendimento Educacional</a><br><a href="artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html" style="color: #C9D6EA">SCFV adolescentes</a><br><a href="artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html" style="color: #C9D6EA">Maior Cuidado</a><br><a href="artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html" style="color: #C9D6EA">Qualificação Profissional</a></p></div>
-      <div><p style="margin: 0 0 12px; font-weight: 800; color: #FFFDF7">Institucional</p><p style="margin: 0; line-height: 2"><a href="#historia" style="color: #C9D6EA">Nossa história</a><br><a href="transparencia/index.html" style="color: #C9D6EA">Transparência</a><br><a class="footer-privacidade" href="politica-de-privacidade/index.html">Política de Privacidade</a></p></div>
-      <div><p style="margin: 0 0 12px; font-weight: 800; color: #FFFDF7">Participe</p><p style="margin: 0; line-height: 2"><a href="#apoiar" style="color: #C9D6EA">Doe</a><br><a href="#apoiar" style="color: #C9D6EA">Seja voluntário</a><br><a href="#apoiar" style="color: #C9D6EA">Seja parceiro</a></p></div>
-    </div>
-    <div style="margin-top: 44px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13.5px">
-      <span>© 2026 GDECOM · CNPJ {{s:cnpj}}</span>
-      <a href="#topo" style="color: #C9D6EA; margin-right: 84px">Voltar ao topo ↑</a>
-    </div>
-  </div>
-</footer>
-
-<a href="#topo" aria-label="Voltar ao topo" class="topo-bt" style="position: fixed; right: 22px; bottom: 22px; z-index: 25; width: 62px; height: 62px; display: grid; place-items: center; text-decoration: none"><svg class="flutua" width="62" height="68"  aria-hidden="true" style="" viewBox="0 0 40 44"><use href="#est-a"></use></svg></a>
-
-<!-- Barra fixa no celular -->
-<nav class="barra-cel" aria-label="Atalhos" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFDF7; border-top: 1px solid #E6DDC6; box-shadow: 0 -6px 20px rgba(3,32,73,.08)">
-  <a href="#programas" style="padding: 16px 6px; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; color: #032049">Participar</a>
-  <a href="#apoiar" style="padding: 16px 6px; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; color: #032049; background: #FFD21F">Apoiar</a>
-  <a href="https://wa.me/5531990133982?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20GDECOM." style="padding: 16px 6px; text-align: center; text-decoration: none; font-weight: 800; font-size: min(15px, 3.3vw); color: #032049">WhatsApp creche</a>
-</nav>
+{{p:rodape}}
 
 </div>
 <script>
 (function () {
-  // Menu do celular
-  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu-cel');
-  function abre(v) { btn.setAttribute('aria-expanded', v ? 'true' : 'false'); menu.classList.toggle('aberto', v); }
-  if (btn && menu) {
-    btn.addEventListener('click', function () { abre(btn.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.closest('a')) abre(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { abre(false); btn.focus(); } });
-    // Toque ou clique fora do menu também fecha
-    document.addEventListener('click', function (e) { if (btn.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !btn.contains(e.target)) abre(false); });
-  }
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Mosaico de programas: um destaque por vez
   var mos = document.getElementById('mosaico');

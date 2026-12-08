@@ -12,7 +12,7 @@
       "robots": null,
       "lightbox": "none",
       "gallery": false,
-      "interactions": ["mobile-menu", "programas-abas", "pausar-destaques", "contadores", "ancoras-antigas", "google-maps-link"]
+      "interactions": ["mobile-menu", "barra-celular", "programas-abas", "pausar-destaques", "contadores", "ancoras-antigas", "google-maps-link"]
     },
     {
       "id": "historia",
@@ -25,7 +25,7 @@
       "robots": null,
       "lightbox": "none",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu"]
+      "interactions": ["mobile-menu", "barra-celular"]
     },
     {
       "id": "fale",
@@ -38,7 +38,7 @@
       "robots": null,
       "lightbox": "none",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu", "mailto-contact-form", "google-maps-embed", "contact-card-links"]
+      "interactions": ["mobile-menu", "barra-celular", "mailto-contact-form", "google-maps-embed", "contact-card-links"]
     },
     {
       "id": "creche",
@@ -51,7 +51,7 @@
       "robots": null,
       "lightbox": "inline",
       "gallery": true,
-      "interactions": ["programas-submenu", "mobile-menu", "inline-lightbox", "whatsapp-cta"]
+      "interactions": ["mobile-menu", "barra-celular", "inline-lightbox", "whatsapp-cta"]
     },
     {
       "id": "volei",
@@ -64,7 +64,7 @@
       "robots": null,
       "lightbox": "inline",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu", "inline-lightbox"]
+      "interactions": ["mobile-menu", "barra-celular", "inline-lightbox"]
     },
     {
       "id": "arte",
@@ -77,7 +77,7 @@
       "robots": null,
       "lightbox": "inline",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu", "inline-lightbox"]
+      "interactions": ["mobile-menu", "barra-celular", "inline-lightbox"]
     },
     {
       "id": "atendimento",
@@ -90,7 +90,7 @@
       "robots": null,
       "lightbox": "none",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu", "instagram-cta"]
+      "interactions": ["mobile-menu", "barra-celular", "instagram-cta"]
     },
     {
       "id": "parcerias",
@@ -103,7 +103,7 @@
       "robots": null,
       "lightbox": "inline",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu", "inline-lightbox"]
+      "interactions": ["mobile-menu", "barra-celular", "inline-lightbox"]
     },
     {
       "id": "maior-cuidado",
@@ -116,7 +116,7 @@
       "robots": null,
       "lightbox": "none",
       "gallery": true,
-      "interactions": ["programas-submenu", "mobile-menu"]
+      "interactions": ["mobile-menu", "barra-celular"]
     },
     {
       "id": "projetos",
@@ -129,7 +129,7 @@
       "robots": null,
       "lightbox": "inline",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu", "inline-lightbox"]
+      "interactions": ["mobile-menu", "barra-celular", "inline-lightbox"]
     },
     {
       "id": "qualificacao",
@@ -142,7 +142,7 @@
       "robots": null,
       "lightbox": "inline",
       "gallery": true,
-      "interactions": ["programas-submenu", "mobile-menu", "inline-lightbox", "whatsapp-cta"]
+      "interactions": ["mobile-menu", "barra-celular", "inline-lightbox", "whatsapp-cta"]
     },
     {
       "id": "scfv",
@@ -155,7 +155,7 @@
       "robots": null,
       "lightbox": "inline",
       "gallery": true,
-      "interactions": ["programas-submenu", "mobile-menu", "inline-lightbox", "instagram-cta"]
+      "interactions": ["mobile-menu", "barra-celular", "inline-lightbox", "instagram-cta"]
     },
     {
       "id": "transparencia",
@@ -168,7 +168,7 @@
       "robots": null,
       "lightbox": "inline",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu", "inline-lightbox"]
+      "interactions": ["mobile-menu", "barra-celular", "inline-lightbox"]
     },
     {
       "id": "privacidade",
@@ -181,7 +181,7 @@
       "robots": null,
       "lightbox": "none",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu"]
+      "interactions": ["mobile-menu", "barra-celular"]
     },
     {
       "id": "404",
@@ -194,7 +194,7 @@
       "robots": "noindex",
       "lightbox": "none",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu", "root-absolute-paths"]
+      "interactions": ["mobile-menu", "barra-celular", "root-absolute-paths"]
     }
   ]
 }

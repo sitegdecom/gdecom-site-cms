@@ -2,6 +2,8 @@
 //   {{t:path}} plain text        {{a:path}} attribute text      {{h:path}} rich text (sanitized HTML)
 //   {{i:path}} image slot        {{s:key}}  site data (content/site.json)   {{x:name}} computed value
 'use strict';
+const fs = require('fs');
+const path = require('path');
 const yaml = require('js-yaml');
 const H = require('./html');
 const { renderSlot, elementorHash, toRel } = require('./images');
@@ -39,6 +41,7 @@ async function render(template, meta, content, ctx) {
 	const { site, siteEntities, articles, errors } = ctx;
 	const prefix = meta.depth === null ? '/' : '../'.repeat(meta.depth);
 	const slotCtx = { ...ctx, prefix, page: ctx.pageLabel };
+	template = expandParts(template, meta, prefix, errors, ctx.pageLabel);
 	const tokens = [...template.matchAll(/\{\{([a-z]):([^}]+)\}\}/g)];
 	const values = new Map();
 	for (const m of tokens) {
@@ -74,38 +77,43 @@ async function render(template, meta, content, ctx) {
 	return template.replace(/\{\{([a-z]):([^}]+)\}\}/g, (whole) => values.get(whole));
 }
 
-// Footer navigation shown on every page (2026-12-02): institutional pages plus the projects/articles that otherwise are only
-// reachable from cards on the Home. An article link is left out if that article no longer exists in content/artigos/, so
-// deleting an article in Pages CMS never breaks the build.
-const FOOTER_NAV = [
-	{ titulo: 'Institucional', links: [
-		{ texto: 'Início', href: 'index.html' },
-		{ texto: 'Nossa história', href: 'historia/index.html' },
-		{ texto: 'Fale com a gente', href: 'fale-com-a-gente/index.html' },
-		{ texto: 'Transparência', href: 'transparencia/index.html' }
-	] },
-	{ titulo: 'Projetos e artigos', links: [
-		{ texto: 'Vôlei', href: 'servico-de-convivencia/volei/index.html' },
-		{ texto: 'Arte e transformação social', artigo: 'arte-como-caminho-de-pertencimento-e-transformacao-social' },
-		{ texto: 'Parcerias em rede', artigo: 'parcerias-que-geram-transformacao-o-trabalho-do-gdecom-em-rede' },
-		{ texto: 'Projetos com impacto social', artigo: 'projetos-com-impacto-social-parcerias-que-fortalecem-comunidades' }
-	] }
+// "Projetos e artigos" column of the shared footer (templates/_partes/rodape.html). These pages are otherwise only reachable
+// from cards, so the footer keeps a link to each (decided 2026-12-02, kept in the new footer 2026-12-08). An article link is
+// left out if that article no longer exists in content/artigos/, so deleting an article in Pages CMS never breaks the build.
+const FOOTER_PROJECTS = [
+	{ texto: 'Vôlei', href: 'servico-de-convivencia/volei/index.html' },
+	{ texto: 'Arte e transformação social', artigo: 'arte-como-caminho-de-pertencimento-e-transformacao-social' },
+	{ texto: 'Parcerias em rede', artigo: 'parcerias-que-geram-transformacao-o-trabalho-do-gdecom-em-rede' },
+	{ texto: 'Projetos com impacto social', artigo: 'projetos-com-impacto-social-parcerias-que-fortalecem-comunidades' }
 ];
-function footerNav(prefix, articles) {
-	const cols = FOOTER_NAV.map((g, i) => {
-		const items = g.links
-			.filter((l) => !l.artigo || articles[l.artigo])
-			.map((l) => `<li><a href="${prefix}${l.artigo ? 'artigos/' + l.artigo + '/index.html' : l.href}">${H.encodeText(l.texto)}</a></li>`);
-		return `<div class="rodape-nav-col"><p class="rodape-nav-titulo" id="rodape-nav-${i}">${H.encodeText(g.titulo)}</p><ul aria-labelledby="rodape-nav-${i}">${items.join('')}</ul></div>`;
+// The 404 page (prefix "/") links with clean root URLs, like the rest of that page: /historia/ instead of /historia/index.html.
+const cleanRootLinks = (html, prefix) => (prefix === '/' ? html.replace(/href="\/([^"#]*?)index\.html/g, 'href="/$1') : html);
+const footerProjects = (prefix, articles) => cleanRootLinks(FOOTER_PROJECTS
+	.filter((l) => !l.artigo || articles[l.artigo])
+	.map((l) => `<a href="${prefix}${l.artigo ? 'artigos/' + l.artigo + '/index.html' : l.href}">${H.encodeText(l.texto)}</a>`)
+	.join('<br>'), prefix);
+
+// Shared parts (templates/_partes/<name>.html), inserted with {{p:name}}: header, footer and their styles, one copy for
+// every page. Inside a part, {{raiz}} is the path to the site root, {{inicio}} the link to the Home ("" on the Home itself,
+// so its menu links stay plain anchors) and {{id_topo}} gives the header id="topo" (the Home has its own #topo section).
+const PARTS_DIR = path.join(__dirname, '..', '..', 'templates', '_partes');
+function expandParts(template, meta, prefix, errors, label) {
+	const home = meta.page === 'home';
+	return template.replace(/\{\{p:([a-z]+)\}\}/g, (whole, name) => {
+		const file = path.join(PARTS_DIR, name + '.html');
+		if (!fs.existsSync(file)) { errors.push(`${label}: parte compartilhada não encontrada (${name})`); return ''; }
+		return cleanRootLinks(fs.readFileSync(file, 'utf8')
+			.replace(/\{\{raiz\}\}/g, prefix)
+			.replace(/\{\{inicio\}\}/g, home ? '' : prefix + 'index.html')
+			.replace(/\{\{id_topo\}\}/g, home ? '' : ' id="topo"'), prefix);
 	});
-	return `<nav class="rodape-nav" aria-label="Rodapé">${cols.join('')}</nav>`;
 }
 
 function computed(key, meta, content, ctx) {
 	const { site, articles, errors, prefix } = ctx;
 	if (key === 'tel') return telHref(site);
 	if (key === 'maps') return 'https://www.google.com/maps?q=' + mapsQuery(site);
-	if (key === 'rodape_nav') return footerNav(prefix, articles);
+	if (key === 'rodape_projetos') return footerProjects(prefix, articles);
 	if (key === 'og_image') return toRel(get(content, 'imagem.imagem') || '', prefix);
 	// link to an image field's uploaded file (e.g. "open the report in full size")
 	if (key.startsWith('src:')) return H.encodeAttr(toRel(get(content, key.slice(4) + '.imagem') || '', prefix));

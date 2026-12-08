@@ -1,0 +1,56 @@
+<!-- Parte compartilhada: estilos do cabeçalho, rodapé, estrela "Voltar ao topo" e barra do celular (todas as páginas) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+.gd-hdr,.gd-rod,.gd-barra,.gd-topo{font-family:'Nunito Sans',system-ui,sans-serif;line-height:normal;box-sizing:border-box}
+.gd-hdr *,.gd-rod *,.gd-barra *{box-sizing:border-box}
+.gd-hdr{position:sticky;top:0;z-index:20}
+.gd-w{max-width:1200px;margin:0 auto;padding:0 32px}
+.gd-hdr .gd-faixa{background:#063B7A}
+.gd-hdr .gd-linha{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px}
+.gd-hdr .gd-logo{display:flex;align-items:center;background:#FFFFFF;border-radius:40px;padding:6px 16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.gd-hdr .gd-logo img{height:50px;width:auto;max-width:none;display:block}
+.gd-hdr nav{display:flex;align-items:center;gap:10px}
+.gd-hdr .gd-navl{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.gd-hdr .gd-navl li{margin:0}
+.gd-hdr .gd-navl a{display:block;padding:10px 12px;text-decoration:none;font-weight:700;font-size:16px;color:#FFFFFF;border-radius:8px}
+.gd-hdr .gd-navl a:hover{background:rgba(255,255,255,.14);color:#FFD21F}
+.gd-bt{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 15px 'Nunito Sans',sans-serif;padding:11px 18px;border-radius:999px;transition:transform .2s}
+.gd-bt:hover{transform:translateY(-2px)}
+.gd-hdr .gd-bt-o{border:2px solid rgba(255,255,255,.8);color:#FFFFFF}
+.gd-hdr .gd-bt-y{padding:11px 20px;background:#FFD21F;color:#032049}
+.gd-hdr .gd-bt-o:hover{color:#FFFFFF}.gd-hdr .gd-bt-y:hover{color:#032049}
+.gd-hdr .gd-burger,.gd-hdr .gd-burger:hover,.gd-hdr .gd-burger:focus{display:none;align-items:center;gap:8px;background:#FFD21F;color:#032049;border:0;border-radius:999px;padding:12px 18px;font:800 15px 'Nunito Sans',sans-serif;cursor:pointer;line-height:normal}
+.gd-hdr .gd-menu-cel{display:none;border-top:1px solid #E6DDC6;background:#FFFDF7}
+.gd-hdr .gd-menu-cel.aberto{display:block}
+.gd-hdr .gd-menu-cel .gd-w{display:flex;flex-direction:column;padding-top:10px;padding-bottom:22px}
+.gd-hdr .gd-menu-cel a{padding:14px 0;border-bottom:1px solid #EDE5D0;text-decoration:none;font:700 19px 'Alegreya',Georgia,serif;color:#032049}
+.gd-hdr .gd-menu-cel a:last-child{border-bottom:0}
+.gd-hdr .gd-onda{position:relative;height:36px;margin-bottom:-36px;pointer-events:none}
+.gd-hdr .gd-onda svg{position:absolute}
+.gd-hdr .gd-onda .gd-onda-fundo{position:static;display:block;width:100%;height:36px;margin-top:-1px}
+.gd-flutua{animation:gd-flutua 6.5s ease-in-out -2s infinite}.gd-flutua-1{animation:gd-flutua 5s ease-in-out infinite}
+@keyframes gd-flutua{50%{transform:translateY(-14px) rotate(8deg)}}
+.gd-rod{background:#032049;color:#C9D6EA;padding:60px 0 26px;font-size:15px}
+.gd-rod .gd-rod-grade{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:32px}
+.gd-rod .gd-rod-logo{display:inline-block;background:#FFFDF7;border-radius:10px;padding:10px 14px;margin-bottom:16px}
+.gd-rod .gd-rod-logo img{display:block;height:72px;width:auto;max-width:none}
+.gd-rod p{margin:0;line-height:1.6;font-size:15px}
+.gd-rod .gd-rod-tit{margin:0 0 12px;font-weight:800;color:#FFFDF7}
+.gd-rod .gd-rod-links{line-height:2}
+.gd-rod a,.gd-rod a:hover{color:#C9D6EA;text-decoration:underline}
+.gd-rod a.gd-rod-logo{text-decoration:none}
+.gd-rod .gd-rod-fim{margin-top:44px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.gd-rod .gd-rod-fim a{margin-right:84px}
+.gd-topo{position:fixed;right:22px;bottom:22px;z-index:25;width:62px;height:62px;display:grid;place-items:center;text-decoration:none}
+.gd-barra{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(3,minmax(0,1fr));background:#FFFDF7;border-top:1px solid #E6DDC6;box-shadow:0 -6px 20px rgba(3,32,73,.08)}
+.gd-barra a{padding:16px 6px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;color:#032049}
+.gd-barra a:hover{color:#032049}
+.gd-barra .gd-barra-apoiar{background:#FFD21F}
+.gd-barra .gd-barra-zap{font-size:min(15px,3.3vw)}
+.gd-hdr a:focus-visible,.gd-hdr button:focus-visible,.gd-rod a:focus-visible,.gd-barra a:focus-visible,.gd-topo:focus-visible{outline:3px solid #FFD21F;outline-offset:3px;box-shadow:none}
+@media (max-width:980px){.gd-hdr .gd-navl,.gd-hdr .gd-bt,.gd-topo{display:none !important}.gd-hdr .gd-burger,.gd-hdr .gd-burger:hover,.gd-hdr .gd-burger:focus{display:inline-flex}.gd-rod .gd-rod-grade{grid-template-columns:1fr 1fr}.gd-rod .gd-rod-grade>:first-child{grid-column:1/-1}}
+@media (max-width:640px){.gd-w{padding:0 20px}.gd-barra{display:grid}.gd-rod .gd-rod-grade{grid-template-columns:1fr}body{padding-bottom:70px}}
+@media (prefers-reduced-motion:reduce){.gd-flutua,.gd-flutua-1{animation:none}.gd-bt:hover{transform:none}}
+</style>

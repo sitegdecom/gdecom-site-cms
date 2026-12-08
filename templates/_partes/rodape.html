@@ -1,0 +1,41 @@
+<!-- Rodapé (parte compartilhada: templates/_partes/rodape.html) -->
+<footer class="gd-rod">
+  <div class="gd-w">
+    <div class="gd-rod-grade">
+      <div>
+        <a class="gd-rod-logo" href="{{inicio}}#topo"><img width="441" height="253" src="{{raiz}}assets/gdecom/home/logo-gdecom.png" alt="GDECOM — Grupo de Desenvolvimento Comunitário" loading="lazy"></a>
+        <p>Grupo de Desenvolvimento Comunitário. Organização da Sociedade Civil sem fins lucrativos, em Belo Horizonte desde 1980.</p>
+      </div>
+      <div><p class="gd-rod-tit">Programas</p><p class="gd-rod-links"><a href="{{raiz}}programas/creche-educacao-infantil/index.html">Creche Patatí-Patatá</a><br><a href="{{raiz}}artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html">Atendimento Educacional</a><br><a href="{{raiz}}artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html">SCFV adolescentes</a><br><a href="{{raiz}}artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html">Maior Cuidado</a><br><a href="{{raiz}}artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html">Qualificação Profissional</a></p></div>
+      <div><p class="gd-rod-tit">Projetos e artigos</p><p class="gd-rod-links">{{x:rodape_projetos}}</p></div>
+      <div><p class="gd-rod-tit">Institucional</p><p class="gd-rod-links"><a href="{{inicio}}#historia">Nossa história</a><br><a href="{{raiz}}transparencia/index.html">Transparência</a><br><a class="footer-privacidade" href="{{raiz}}politica-de-privacidade/index.html">Política de Privacidade</a></p></div>
+      <div><p class="gd-rod-tit">Participe</p><p class="gd-rod-links"><a href="{{inicio}}#apoiar">Doe</a><br><a href="{{inicio}}#apoiar">Seja voluntário</a><br><a href="{{inicio}}#apoiar">Seja parceiro</a></p></div>
+    </div>
+    <div class="gd-rod-fim">
+      <span>© 2026 GDECOM · CNPJ {{s:cnpj}}</span>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+
+<a href="#topo" aria-label="Voltar ao topo" class="gd-topo"><svg class="gd-flutua-1" width="62" height="68" aria-hidden="true" viewBox="0 0 40 44"><use href="#est-a"></use></svg></a>
+
+<!-- Barra fixa no celular -->
+<nav class="gd-barra" aria-label="Atalhos">
+  <a href="{{inicio}}#programas">Participar</a>
+  <a class="gd-barra-apoiar" href="{{inicio}}#apoiar">Apoiar</a>
+  <a class="gd-barra-zap" href="https://wa.me/5531990133982?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20GDECOM.">WhatsApp creche</a>
+</nav>
+<script>
+(function () {
+  // Menu do celular
+  var btn = document.querySelector('.gd-hdr .menu-btn'), menu = document.getElementById('menu-cel');
+  if (!btn || !menu) return;
+  function abre(v) { btn.setAttribute('aria-expanded', v ? 'true' : 'false'); menu.classList.toggle('aberto', v); }
+  btn.addEventListener('click', function () { abre(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) abre(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { abre(false); btn.focus(); } });
+  // Toque ou clique fora do menu também fecha
+  document.addEventListener('click', function (e) { if (btn.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !btn.contains(e.target)) abre(false); });
+})();
+</script>

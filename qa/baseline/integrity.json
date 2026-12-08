@@ -1,14 +1,14 @@
 {
  "algorithm": "sha256",
  "files": {
-  "404.html": "e4a436da075a7f1abfa0918616fa4765f6d813adb7066c0106273cbfe526dfbc",
-  "artigos/arte-como-caminho-de-pertencimento-e-transformacao-social/index.html": "bd3c622afefca1fc627fdc11080309f1580e65d1c767f0012b2cdad9d9129736",
-  "artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html": "ecee779c079eebcaf3475f8aab5919cbff436a006a2877c22c2cfb126f74fa82",
-  "artigos/parcerias-que-geram-transformacao-o-trabalho-do-gdecom-em-rede/index.html": "82386160fd46873ec7c8c5eb580990da01846cb0617b7aca3ace86881ff8523e",
-  "artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html": "320598912071f94eb17549e3bb0dfb930140bd0b1712f8112f9bd5749594a57f",
-  "artigos/projetos-com-impacto-social-parcerias-que-fortalecem-comunidades/index.html": "c6670e4b5fcf338c2c55edd299f6a3a49d3f120280f0523a6d8bec8c99c4030a",
-  "artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html": "8619b9edc0948096b715636d86d654f93342475c60db7587efe1a6f5bd4aaee6",
-  "artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html": "3e63b7bce046e2a80182e0ef8a2f16dda8bc567b79e18466f64f9f6bd43e53a1",
+  "404.html": "fc59e920c7617b928d8a54cedc8d0ac23f95830cfb86a410041b4a499052cfb1",
+  "artigos/arte-como-caminho-de-pertencimento-e-transformacao-social/index.html": "15a11f57254aa892c1ca5ad4585ab5ff283279f3f2fbccc5136e97d14c9b3296",
+  "artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html": "73c4ea0c2c84819b4a584e90d62506149707efce56de112cf75e6147220da135",
+  "artigos/parcerias-que-geram-transformacao-o-trabalho-do-gdecom-em-rede/index.html": "f82257fad1a7903b7e4f63462bd04a6fed33dceef2a2d296754c63f809c23f83",
+  "artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html": "15d9bc57edefbc83887dca8429d75ef2ca35d015d6fbc1a814da2286c4064bad",
+  "artigos/projetos-com-impacto-social-parcerias-que-fortalecem-comunidades/index.html": "c6cabeb3cf518fb6e331a5faffdbc8219c0d8f6a1d52215a597b51fb3b45097a",
+  "artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html": "f5d6e7e737121e23c98203da54aaf19cf9ec180a748f8e985064096d36dade70",
+  "artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html": "6fc3041ede7b69c4d520d9aa1c9811bdd89fe3af469fe33374c31fb7a4767a10",
   "assets/gdecom/carrosseis.js": "9640ef260c493094445bb7d078c4ace7cba26ee585a38388ee544e11b2005659",
   "assets/gdecom/gdecom-custom.css": "6e02ff61e19311211e8676ad670a817d1e3a8cbcfc7170952e9eff015cc795c2",
   "assets/gdecom/lightbox.js": "7e0c42f9187adaaf6c6d9977bac3547f45e439065be1cbd4268ce3d448e14e0c",
@@ -58,12 +58,12 @@
   "assets/wp-includes/js/jquery/jquery-migrate.min.js": "5274f11e6fb32ae0cf2dfb9f8043272865c397a7c4223b4cfa7d50ea52fbde89",
   "assets/wp-includes/js/jquery/jquery.min.js": "cb6f2d32c49d1c2b25e9ffc9aaafa3f83075346c01bcd4ae6eb187392a4292cf",
   "assets/wp-includes/js/jquery/ui/core.min.js": "b7a27a4b4abfc300eaf7d9151afeef8df2663d98586e38f59f91bbe98ef30af7",
-  "fale-com-a-gente/index.html": "0b273e8799553b89c585178ef6038adb6c2389c519ee89bf10a8aa55c0e6efe2",
-  "historia/index.html": "f4367f3b95d5f72da307f33fcf9d984e0061adfe1b5fb707c868ccbfd78e5058",
-  "index.html": "0382d7e89bc308f13839b204a4693cad53ca4c68e202e7489c31287a772e81fd",
-  "politica-de-privacidade/index.html": "31fe5f4de01fa81c044c4efc0a2cf9a1bd99cf1dbce22f2e98b78ea7cef4fe87",
-  "programas/creche-educacao-infantil/index.html": "e2ae4f618d9e83f55ad71668f921a26014a32ed27b1898d10bef2fad90401c32",
-  "servico-de-convivencia/volei/index.html": "f9896fba582c65bc6d5c568efd1996c544c9dd97984e9d107e42db7e9eac5c7e",
-  "transparencia/index.html": "d7b3aff5df1c3b95d05ac23652d5d145ef607f79ae67130413295cbc28c505c4"
+  "fale-com-a-gente/index.html": "a682874dbc931e72b452e3c8fd7fddfe81d23222d659cd5f7f0991ad4e27b8de",
+  "historia/index.html": "3c85aa8e4cc0e688d013ef3c9be531302a355c7f6285be0c837f7998e7359d3b",
+  "index.html": "06061c89b373ef075e9dbca3ac9405a90b3dfa4be61455ea99d5de7823741876",
+  "politica-de-privacidade/index.html": "2ef2a778021cee84c4e7618cd305286286a0b296761463ab8a5ac26afb147d2d",
+  "programas/creche-educacao-infantil/index.html": "da5922534584a68daefc413614e0a4cbe38ac2fb4bc858c668fbe9afba9df3c5",
+  "servico-de-convivencia/volei/index.html": "28a20626b090a705006a5b12a11b5f6fee6178855117aae846b9539b6ac135cc",
+  "transparencia/index.html": "6f90bb07714316bd9726a5054adac31b51ac8c999fbaffc3a64d0985fa0af8be"
  }
 }

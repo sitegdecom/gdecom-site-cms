@@ -1,71 +1,65 @@
-// Keyboard / pointer interaction checks over HTTP (port of the approved manual QA, 220/220 on 2026-10-01):
-// desktop navigation + Programas submenu, mobile menu, inline lightboxes, focus restoration, scroll preservation,
-// footer Privacy Policy link, 404 and Privacy Policy specifics. The new Home (type "home") has its own checks:
-// mobile menu, program tabs, "Pausar destaques", counters and the old #quemsomos / #servicos anchors.
+// Keyboard / pointer interaction checks over HTTP (port of the approved manual QA, 220/220 on 2026-10-01).
+// Every page shares the new header and footer (templates/_partes/, 2026-12-08): header keyboard order and focus rings,
+// mobile menu (.menu-btn / #menu-cel), fixed bottom bar (.gd-barra) and the footer Privacy Policy link. On top of that:
+// inline lightboxes, 404 and Privacy Policy specifics, and the Home's program tabs, "Pausar destaques", counters and
+// the old #quemsomos / #servicos anchors.
 'use strict';
 const { MANIFEST, wait, isExpectedConsole } = require('../lib/common');
 
 const PRIVACY_TITLE = 'Política de Privacidade | GDECOM';
 const lbOpen = (pg) => pg.evaluate(() => { const d = document.querySelector('#gdecom-lightbox'); return !!d && d.classList.contains('is-open'); });
 
-async function desktop(R, browser, origin, entry) {
-	const k = entry.id;
-	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-	let pg = await ctx.newPage();
+function consoleErrors(pg, entry) {
 	const errs = [];
 	pg.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !isExpectedConsole(m.text(), entry)) errs.push(m.text().slice(0, 140)); });
 	pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message.slice(0, 140)));
-	await pg.goto(origin + entry.url); await wait(700); await pg.mouse.move(5, 890);
+	return errs;
+}
 
-	// Tab order through the header (wait > 0.25s transitions before reading focus styles)
+// Header keyboard order: skip link first, then every header stop (logo, 5 links, 2 buttons) shows the yellow focus ring
+async function headerKeyboard(R, pg, k) {
 	const seq = [];
-	for (let i = 0; i < 11; i++) {
-		await pg.keyboard.press('Tab'); await wait(350);
+	for (let i = 0; i < 9; i++) {
+		await pg.keyboard.press('Tab'); await wait(200);
 		seq.push(await pg.evaluate(() => {
 			const a = document.activeElement; const c = getComputedStyle(a);
-			return { t: (a.textContent || '').trim().slice(0, 16), inSub: !!a.closest('.programas-submenu'), ring: (c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0) || c.boxShadow !== 'none' };
+			return { t: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 18), inHeader: !!a.closest('header') || /Pular/.test(a.textContent), ring: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 };
 		}));
 	}
-	const iProg = seq.findIndex((s) => s.t === 'Programas');
 	R.check(`[${k}] skip link is the first Tab stop`, /Pular/.test(seq[0].t), seq[0].t);
-	R.check(`[${k}] Programas reachable by Tab`, iProg > 0, seq.map((s) => s.t));
-	R.check(`[${k}] Tab enters the 5 submenu items`, iProg > 0 && seq.slice(iProg + 1, iProg + 6).every((s) => s.inSub), seq.map((s) => s.t));
-	R.check(`[${k}] visible focus ring on every header stop`, iProg > 0 && seq.slice(0, iProg + 6).every((s) => s.ring), seq.filter((s) => !s.ring).map((s) => s.t));
+	const head = seq.filter((s) => s.inHeader);
+	R.check(`[${k}] header links reachable by Tab (Programas … Quero apoiar)`, ['Programas', 'Nossa história', 'Contato', 'Quero apoiar'].every((t) => head.some((s) => s.t.startsWith(t))), seq.map((s) => s.t));
+	R.check(`[${k}] visible focus ring on every header stop`, head.every((s) => s.ring), head.filter((s) => !s.ring).map((s) => s.t));
+}
 
-	const prog = pg.locator('a.has-submenu').first();
-	await prog.focus(); await wait(350);
-	const ae = () => prog.getAttribute('aria-expanded');
-	const vis = () => pg.evaluate(() => getComputedStyle(document.querySelector('.programas-submenu')).visibility);
-	R.check(`[${k}] submenu: aria-expanded=true and visible on focus`, (await ae()) === 'true' && (await vis()) === 'visible');
-	await pg.keyboard.press('Tab'); await wait(350); await pg.keyboard.press('Escape'); await wait(400);
-	R.check(`[${k}] submenu: Escape closes it`, (await ae()) === 'false' && (await vis()) === 'hidden');
-	R.check(`[${k}] submenu: Escape returns focus to Programas`, await pg.evaluate(() => document.activeElement.classList.contains('has-submenu')));
+// Footer Privacy Policy link: same look as the other footer links, yellow focus ring, opens the policy
+async function footerPrivacy(R, pg, k, url) {
+	await pg.goto(url); await wait(600);
+	const fl = pg.locator('a.footer-privacidade');
+	R.check(`[${k}] footer Privacy Policy link present`, (await fl.count()) === 1);
+	if (!(await fl.count())) return;
+	await fl.focus(); await wait(200);
+	const st = await fl.evaluate((a) => {
+		const c = getComputedStyle(a); const sib = [...a.closest('footer').querySelectorAll('a')].find((x) => x !== a && /Transparência/.test(x.textContent));
+		return { fv: a.matches(':focus-visible'), outline: c.outlineStyle + ' ' + c.outlineColor, color: c.color, sibling: sib && getComputedStyle(sib).color };
+	});
+	R.check(`[${k}] footer link keeps the footer look and shows the yellow focus ring`, !!st.sibling && st.color === st.sibling && /solid rgb\(255, 210, 31\)/.test(st.outline), st);
+	await Promise.all([pg.waitForURL(/\/politica-de-privacidade\//, { timeout: 10000 }).catch(() => {}), fl.click()]); await wait(400);
+	R.check(`[${k}] footer link opens the Privacy Policy`, (await pg.title()) === PRIVACY_TITLE, await pg.title());
+}
 
-	await pg.mouse.move(5, 890); await pg.goto(origin + entry.url); await wait(500);
-	let navs = 0; const onNav = (f) => { if (f === pg.mainFrame()) navs++; }; pg.on('framenavigated', onNav);
-	await pg.locator('a.has-submenu').first().focus(); await wait(350); await pg.keyboard.press('Tab'); await wait(350); await pg.keyboard.press('Enter'); await wait(1500);
-	R.check(`[${k}] Enter on a submenu item navigates exactly once`, navs === 1, 'navigations=' + navs);
-	pg.off('framenavigated', onNav);
-
-	// Lightboxes
+async function desktop(R, browser, origin, entry) {
+	const k = entry.id;
+	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+	const pg = await ctx.newPage(); const errs = consoleErrors(pg, entry);
+	await pg.goto(origin + entry.url); await wait(700); await pg.mouse.move(5, 890);
+	await headerKeyboard(R, pg, k);
 	if (entry.lightbox !== 'none') {
 		await pg.goto(origin + entry.url); await wait(700);
 		if (entry.lightbox === 'home-carousel') await homeCarousel(R, pg, k);
 		else await inlineLightboxes(R, pg, k);
 	}
-
-	// Footer Privacy Policy link: same look as footer text, yellow focus ring, navigates to the policy
-	await pg.goto(origin + entry.url); await wait(600);
-	const fl = pg.locator('a.footer-privacidade');
-	R.check(`[${k}] footer Privacy Policy link present`, (await fl.count()) === 1);
-	if (await fl.count()) {
-		await fl.focus(); await wait(200);
-		const st = await fl.evaluate((a) => { const c = getComputedStyle(a); return { fv: a.matches(':focus-visible'), outline: c.outlineStyle + ' ' + c.outlineColor, color: c.color, deco: c.textDecorationLine }; });
-		R.check(`[${k}] footer link keeps footer look and shows the yellow focus ring`, st.color === 'rgb(255, 255, 255)' && st.deco === 'none' && /solid rgb\(255, 210, 31\)/.test(st.outline), st);
-		await Promise.all([pg.waitForURL(/\/politica-de-privacidade\//, { timeout: 10000 }).catch(() => {}), fl.click()]); await wait(400);
-		R.check(`[${k}] footer link opens the Privacy Policy`, (await pg.title()) === PRIVACY_TITLE, await pg.title());
-	}
-
+	await footerPrivacy(R, pg, k, origin + entry.url);
 	R.check(`[${k}] no console errors/warnings during desktop interactions`, errs.length === 0, errs);
 	await ctx.close();
 }
@@ -132,9 +126,9 @@ async function inlineLightboxes(R, pg, k) {
 // nearby clickable element, so every point within 32px must also be non-interactive.
 async function neutralPoint(pg) {
 	return pg.evaluate(() => {
-		const bad = 'a,button,input,textarea,select,iframe,label,[role=button],[tabindex],nav,.elementor-menu-toggle,.elementor-nav-menu--dropdown,.zoom-wrap';
+		const bad = 'a,button,input,textarea,select,iframe,label,[role=button],[tabindex],nav,header,.zoom-wrap';
 		const clear = (x, y) => { const el = document.elementFromPoint(x, y); return !el || !el.closest(bad); };
-		const nav = document.querySelector('nav.elementor-nav-menu--dropdown'); const top = nav ? nav.getBoundingClientRect().bottom + 40 : 140;
+		const menu = document.getElementById('menu-cel'); const top = menu ? menu.getBoundingClientRect().bottom + 40 : 140;
 		for (let y = Math.max(top, 140); y < innerHeight - 40; y += 12) for (let x = 40; x <= innerWidth - 40; x += 20) {
 			if (!document.elementFromPoint(x, y)) continue;
 			let ok = true;
@@ -145,40 +139,44 @@ async function neutralPoint(pg) {
 	});
 }
 
+// Mobile menu and fixed bottom bar (shared header/footer, every page)
+async function mobileMenuAndBar(R, pg, k) {
+	const tg = pg.locator('.menu-btn');
+	const ae = () => tg.getAttribute('aria-expanded');
+	const menuH = () => pg.evaluate(() => Math.round(document.getElementById('menu-cel').getBoundingClientRect().height));
+	R.check(`[${k}] mobile menu: toggle visible, menu closed at start`, (await tg.isVisible()) && (await ae()) === 'false' && (await menuH()) === 0);
+	await tg.focus(); await pg.keyboard.press('Enter'); await wait(300);
+	R.check(`[${k}] mobile menu: Enter opens (aria-expanded, height)`, (await ae()) === 'true' && (await menuH()) > 100, await menuH());
+	await pg.keyboard.press('Enter'); await wait(300);
+	R.check(`[${k}] mobile menu: Enter closes (no double fire)`, (await ae()) === 'false' && (await menuH()) === 0);
+	await pg.keyboard.press(' '); await wait(300);
+	R.check(`[${k}] mobile menu: Space opens`, (await ae()) === 'true');
+	await pg.keyboard.press('Escape'); await wait(300);
+	R.check(`[${k}] mobile menu: Escape closes and returns focus to the toggle`, (await ae()) === 'false' && (await pg.evaluate(() => document.activeElement.classList.contains('menu-btn'))));
+	await tg.tap(); await wait(300);
+	R.check(`[${k}] mobile menu: tap opens`, (await ae()) === 'true');
+	const pt = await neutralPoint(pg);
+	if (R.check(`[${k}] mobile menu: neutral point found for tap-outside`, !!pt)) { await pg.touchscreen.tap(pt.x, pt.y); await wait(300); }
+	R.check(`[${k}] mobile menu: tap outside closes`, (await ae()) === 'false', pt);
+	// Fixed bottom bar: 3 shortcuts, each on one line
+	const bar = await pg.evaluate(() => [...document.querySelectorAll('.gd-barra a')].map((a) => { const r = document.createRange(); r.selectNodeContents(a); return [a.textContent.trim(), r.getClientRects().length]; }));
+	R.check(`[${k}] bottom bar: 3 shortcuts, each on one line`, bar.length === 3 && bar.every(([, lines]) => lines === 1), bar);
+	// Last: choosing a menu item closes the menu and goes to the Home's #programas (navigates away on other pages)
+	let navs = 0; const onNav = (f) => { if (f === pg.mainFrame()) navs++; }; pg.on('framenavigated', onNav);
+	await tg.focus(); await pg.keyboard.press('Enter'); await wait(300);
+	await pg.keyboard.press('Tab'); await wait(200);
+	R.check(`[${k}] mobile menu: Tab from the toggle moves into the open menu`, await pg.evaluate(() => !!document.activeElement.closest('#menu-cel') && document.activeElement.tagName === 'A'));
+	await pg.keyboard.press('Enter'); await wait(1200);
+	R.check(`[${k}] mobile menu: choosing an item closes the menu and goes to it (once)`, (await ae()) === 'false' && /(\/|index\.html)#programas$/.test(pg.url()) && navs <= 1, { url: pg.url(), navs });
+	pg.off('framenavigated', onNav);
+}
+
 async function mobile(R, browser, origin, entry) {
 	const k = entry.id + '@390';
 	const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
-	const pg = await ctx.newPage(); const errs = [];
-	pg.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !isExpectedConsole(m.text(), entry)) errs.push(m.text().slice(0, 140)); });
-	pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message.slice(0, 140)));
+	const pg = await ctx.newPage(); const errs = consoleErrors(pg, entry);
 	await pg.goto(origin + entry.url); await wait(700);
-	const tg = pg.locator('.elementor-menu-toggle').first();
-	const ae = () => tg.getAttribute('aria-expanded');
-	const nav = () => pg.evaluate(() => { const n = document.querySelector('nav.elementor-nav-menu--dropdown'); return { ah: n.getAttribute('aria-hidden'), h: Math.round(n.getBoundingClientRect().height) }; });
-	await tg.focus(); await pg.keyboard.press('Enter'); await wait(600);
-	const n1 = await nav();
-	R.check(`[${k}] mobile menu: Enter opens (aria-expanded, aria-hidden, height)`, (await ae()) === 'true' && n1.ah === 'false' && n1.h > 100, n1);
-	await pg.keyboard.press('Enter'); await wait(600);
-	R.check(`[${k}] mobile menu: Enter closes (no double fire)`, (await ae()) === 'false' && (await nav()).ah === 'true');
-	await pg.keyboard.press(' '); await wait(600);
-	R.check(`[${k}] mobile menu: Space opens`, (await ae()) === 'true');
-	await pg.keyboard.press('Escape'); await wait(600);
-	R.check(`[${k}] mobile menu: Escape closes`, (await ae()) === 'false' && (await nav()).ah === 'true');
-	await tg.tap(); await wait(600);
-	R.check(`[${k}] mobile menu: tap opens`, (await ae()) === 'true');
-	const pt = await neutralPoint(pg);
-	if (R.check(`[${k}] mobile menu: neutral point found for tap-outside`, !!pt)) { await pg.touchscreen.tap(pt.x, pt.y); await wait(600); }
-	R.check(`[${k}] mobile menu: tap outside closes`, (await ae()) === 'false');
-	await tg.focus(); await pg.keyboard.press('Enter');
-	// wait until the dropdown has finished opening; otherwise Tab can skip the (still hidden) items
-	await pg.waitForFunction(() => { const n = document.querySelector('nav.elementor-nav-menu--dropdown'); return n && n.getAttribute('aria-hidden') === 'false' && n.getBoundingClientRect().height > 100 && getComputedStyle(n.querySelector('a')).visibility === 'visible'; }, null, { timeout: 3000 }).catch(() => {});
-	await wait(300);
-	await pg.keyboard.press('Tab'); await wait(250);
-	const focusInMenu = await pg.evaluate(() => !!document.activeElement.closest('nav.elementor-nav-menu--dropdown') && document.activeElement.tagName === 'A');
-	R.check(`[${k}] mobile menu: Tab from the toggle moves into the open menu`, focusInMenu);
-	let navs = 0; pg.on('framenavigated', (f) => { if (f === pg.mainFrame()) navs++; });
-	await pg.keyboard.press('Enter'); await wait(1500);
-	R.check(`[${k}] mobile menu: Enter on an item navigates exactly once`, navs === 1, 'navigations=' + navs);
+	await mobileMenuAndBar(R, pg, k);
 	R.check(`[${k}] no console errors/warnings during mobile interactions`, errs.length === 0, errs);
 	await ctx.close();
 }
@@ -191,24 +189,9 @@ const highlight = (pg) => pg.evaluate(() => { const g = document.querySelector('
 async function homeDesktop(R, browser, origin, entry) {
 	const k = entry.id;
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-	const pg = await ctx.newPage(); const errs = [];
-	pg.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !isExpectedConsole(m.text(), entry)) errs.push(m.text().slice(0, 140)); });
-	pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message.slice(0, 140)));
+	const pg = await ctx.newPage(); const errs = consoleErrors(pg, entry);
 	await pg.goto(origin + entry.url); await wait(700); await pg.mouse.move(5, 890);
-
-	// Header keyboard order: skip link first, then every header stop shows the yellow focus ring
-	const seq = [];
-	for (let i = 0; i < 9; i++) {
-		await pg.keyboard.press('Tab'); await wait(200);
-		seq.push(await pg.evaluate(() => {
-			const a = document.activeElement; const c = getComputedStyle(a);
-			return { t: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 18), inHeader: !!a.closest('header') || a.classList.contains('pular') || /Pular/.test(a.textContent), ring: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 };
-		}));
-	}
-	R.check(`[${k}] skip link is the first Tab stop`, /Pular/.test(seq[0].t), seq[0].t);
-	const head = seq.filter((s) => s.inHeader);
-	R.check(`[${k}] header links reachable by Tab (Programas … Quero apoiar)`, ['Programas', 'Nossa história', 'Contato', 'Quero apoiar'].every((t) => head.some((s) => s.t.startsWith(t))), seq.map((s) => s.t));
-	R.check(`[${k}] visible focus ring on every header stop`, head.every((s) => s.ring), head.filter((s) => !s.ring).map((s) => s.t));
+	await headerKeyboard(R, pg, k);
 
 	// Program tabs: 7 tabs, each one (click and keyboard) highlights its own program, only one pressed
 	const tabs = pg.locator('.aba'); const n = await tabs.count();
@@ -252,20 +235,7 @@ async function homeDesktop(R, browser, origin, entry) {
 		R.check(`[${k}] old anchor #${oldId} scrolls to #${newId}`, yOld > 0 && Math.abs(yOld - yNew) <= 2, { yOld, yNew });
 	}
 
-	// Footer Privacy Policy link: same look as the other footer links, yellow focus ring, opens the policy
-	await pg.goto(origin + entry.url); await wait(600);
-	const fl = pg.locator('a.footer-privacidade');
-	R.check(`[${k}] footer Privacy Policy link present`, (await fl.count()) === 1);
-	if (await fl.count()) {
-		await fl.focus(); await wait(200);
-		const st = await fl.evaluate((a) => {
-			const c = getComputedStyle(a); const sib = [...a.closest('footer').querySelectorAll('a')].find((x) => x !== a && /Transparência/.test(x.textContent));
-			return { fv: a.matches(':focus-visible'), outline: c.outlineStyle + ' ' + c.outlineColor, color: c.color, sibling: sib && getComputedStyle(sib).color };
-		});
-		R.check(`[${k}] footer link keeps the footer look and shows the yellow focus ring`, st.color === st.sibling && /solid rgb\(255, 210, 31\)/.test(st.outline), st);
-		await Promise.all([pg.waitForURL(/\/politica-de-privacidade\//, { timeout: 10000 }).catch(() => {}), fl.click()]); await wait(400);
-		R.check(`[${k}] footer link opens the Privacy Policy`, (await pg.title()) === PRIVACY_TITLE, await pg.title());
-	}
+	await footerPrivacy(R, pg, k, origin + entry.url);
 
 	R.check(`[${k}] no console errors/warnings during desktop interactions`, errs.length === 0, errs);
 	await ctx.close();
@@ -274,36 +244,9 @@ async function homeDesktop(R, browser, origin, entry) {
 async function homeMobile(R, browser, origin, entry) {
 	const k = entry.id + '@390';
 	const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
-	const pg = await ctx.newPage(); const errs = [];
-	pg.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !isExpectedConsole(m.text(), entry)) errs.push(m.text().slice(0, 140)); });
-	pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message.slice(0, 140)));
+	const pg = await ctx.newPage(); const errs = consoleErrors(pg, entry);
 	await pg.goto(origin + entry.url); await wait(700);
-	const tg = pg.locator('.menu-btn');
-	const ae = () => tg.getAttribute('aria-expanded');
-	const menuH = () => pg.evaluate(() => Math.round(document.getElementById('menu-cel').getBoundingClientRect().height));
-	R.check(`[${k}] mobile menu: toggle visible, menu closed at start`, (await tg.isVisible()) && (await ae()) === 'false' && (await menuH()) === 0);
-	await tg.focus(); await pg.keyboard.press('Enter'); await wait(300);
-	R.check(`[${k}] mobile menu: Enter opens (aria-expanded, height)`, (await ae()) === 'true' && (await menuH()) > 100, await menuH());
-	await pg.keyboard.press('Enter'); await wait(300);
-	R.check(`[${k}] mobile menu: Enter closes (no double fire)`, (await ae()) === 'false' && (await menuH()) === 0);
-	await pg.keyboard.press(' '); await wait(300);
-	R.check(`[${k}] mobile menu: Space opens`, (await ae()) === 'true');
-	await pg.keyboard.press('Escape'); await wait(300);
-	R.check(`[${k}] mobile menu: Escape closes and returns focus to the toggle`, (await ae()) === 'false' && (await pg.evaluate(() => document.activeElement.classList.contains('menu-btn'))));
-	await tg.tap(); await wait(300);
-	R.check(`[${k}] mobile menu: tap opens`, (await ae()) === 'true');
-	const pt = await pg.evaluate(() => { const m = document.getElementById('menu-cel').getBoundingClientRect(); return { x: Math.round(innerWidth / 2), y: Math.round(Math.min(innerHeight - 120, m.bottom + 80)) }; });
-	await pg.touchscreen.tap(pt.x, pt.y); await wait(300);
-	R.check(`[${k}] mobile menu: tap outside closes`, (await ae()) === 'false', pt);
-	await tg.focus(); await pg.keyboard.press('Enter'); await wait(300);
-	await pg.keyboard.press('Tab'); await wait(200);
-	R.check(`[${k}] mobile menu: Tab from the toggle moves into the open menu`, await pg.evaluate(() => !!document.activeElement.closest('#menu-cel') && document.activeElement.tagName === 'A'));
-	await pg.keyboard.press('Enter'); await wait(600);
-	R.check(`[${k}] mobile menu: choosing an item closes the menu and goes to it`, (await ae()) === 'false' && /#programas$/.test(pg.url()), pg.url());
-
-	// Fixed bottom bar: 3 shortcuts, each on one line
-	const bar = await pg.evaluate(() => [...document.querySelectorAll('.barra-cel a')].map((a) => { const r = document.createRange(); r.selectNodeContents(a); return [a.textContent.trim(), r.getClientRects().length]; }));
-	R.check(`[${k}] bottom bar: 3 shortcuts, each on one line`, bar.length === 3 && bar.every(([, lines]) => lines === 1), bar);
+	await mobileMenuAndBar(R, pg, k);
 	// Program tabs on the phone
 	const tabs = pg.locator('.aba'); const bad = [];
 	for (let i = 0; i < await tabs.count(); i++) { await tabs.nth(i).tap(); await wait(120); if ((await highlight(pg)) !== (await tabs.nth(i).getAttribute('data-i'))) bad.push(i); }
