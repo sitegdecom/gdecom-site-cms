@@ -20,536 +20,333 @@
 <link rel="preload" as="image" type="image/webp" href="assets/gdecom/home/hero-familia.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:'Nunito Sans',system-ui,sans-serif;color:#1E2A3A;background:#fff}
+body{margin:0;background:#FBF7EC;color:#1D2B44;font-family:'Nunito Sans',system-ui,sans-serif}
 a{color:#063B7A}a:hover{color:#032049}
-h1,h2,h3,h4{font-family:'Roboto Slab',Georgia,serif;margin:0;line-height:1.2;color:#0B2545}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.foto{background:#E3EBF7;display:flex;align-items:flex-end;position:relative;overflow:hidden}
-.foto span{margin:14px;background:rgba(3,32,73,.72);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:8px}
-.foto svg{position:absolute;inset:0;margin:auto;width:56px;height:56px;stroke:#9DB3D6}
-.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(6,59,122,.16)}
-.btn{transition:transform .2s}.btn:hover{transform:translateY(-2px)}
-.slide{animation:entra .6s ease both}@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.flutua{animation:flutua 5s ease-in-out infinite}@keyframes flutua{50%{transform:translateY(-12px)}}.gira{animation:gira 14s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.slide,.flutua,.gira{animation:none}.card:hover,.btn:hover{transform:none}}
-.foto img{transition:transform .6s ease}.card:hover .foto img{transform:scale(1.05)}
-@property --n{syntax:'<integer>';initial-value:0;inherits:false}
-.cnt .anim{display:none}
-@supports (animation-timeline: view()){
-.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
-@keyframes rv{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
-.cnt .estatico{display:none}.cnt .anim{display:inline}
-.cnt .anim::before{content:counter(n)}
-.cnt .anim{counter-reset:n var(--n);animation:conta linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
-@keyframes conta{from{--n:0}to{--n:var(--alvo)}}
-}
-@media (prefers-reduced-motion:reduce){.rv,.cnt .anim{animation:none !important}.cnt .anim{display:none !important}.cnt .estatico{display:inline !important}.card:hover .foto img{transform:none}}
-.destaque{grid-column:span 2}
-@media (max-width:900px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:160px !important}.galeria-item{grid-column:auto !important;grid-row:auto !important}}
-.navlinks{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
-@media (max-width:900px){.g2,.g3{grid-template-columns:minmax(0,1fr);gap:28px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks,.esconde{display:none !important}.colagem{min-height:320px !important}}
-@media (max-width:639px){.destaque{grid-column:auto}}
-@media (min-width:640px) and (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-[hidden]{display:none !important}
-.aba-filtro{font: 700 15px 'Nunito Sans', sans-serif; padding: 11px 20px; border-radius: 40px; cursor: pointer; min-height: 44px; background:#ffffff;color:#063B7A;border:2px solid #CFDAEA}
-.aba-filtro[aria-pressed="true"]{background:#063B7A;color:#ffffff;border-color:#063B7A}
-.aba-filtro:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #FFD21F;outline-offset:2px}
-/* Pular para o conteúdo, submenu Programas, menu do celular e botões de contato */
-.pular{position:absolute;left:12px;top:-60px;z-index:100;background:#063B7A;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none}
-.pular:focus{top:12px;color:#fff}
-.cabecalho{position:relative;z-index:20}
-.tem-sub{position:relative;display:flex;align-items:center}
-.sub-btn{background:none;border:0;color:#1E2A3A;font-size:13px;padding:10px 8px;margin-left:-10px;min-height:44px;cursor:pointer;border-radius:8px}
-.sub{display:none;position:absolute;top:100%;left:0;min-width:280px;background:#fff;border:1px solid #DCE3EC;border-radius:12px;box-shadow:0 18px 40px rgba(6,59,122,.16);list-style:none;margin:0;padding:8px}
-.sub a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:#1E2A3A;font:600 15px 'Nunito Sans',sans-serif}
-.sub a:hover{background:#EEF3FC;color:#063B7A}
-.sub.aberto{display:block}
-@media (hover:hover) and (min-width:901px){.tem-sub:hover .sub{display:block}}
-.menu-btn,.so-celular{display:none}
-.menu-btn{align-items:center;gap:8px;background:#fff;border:2px solid #063B7A;color:#063B7A;border-radius:10px;padding:10px 14px;font:700 15px 'Nunito Sans',sans-serif;min-height:44px;cursor:pointer}
-@media (max-width:900px){
-.menu-btn{display:inline-flex}
-.navlinks.aberto{display:flex !important;flex-direction:column;align-items:stretch;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #DCE3EC;padding:8px 24px 18px;box-shadow:0 18px 30px rgba(6,59,122,.12)}
-.tem-sub{flex-wrap:wrap}
-.sub{position:static;box-shadow:none;border:0;min-width:0;width:100%;padding:0 0 0 14px}
-}
-@media (max-width:639px){.cta-topo{display:none}.navlinks.aberto .so-celular{display:block}}
-.acao{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;text-decoration:none;font-family:'Nunito Sans',sans-serif}
-.acao-icone{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
-.footer-privacidade{color:#C3D1E6}
-.acao b{display:block;font-size:17px}
-.acao small{display:block;font-size:15px;overflow-wrap:anywhere}
+h1,h2,h3{font-family:'Alegreya',Georgia,serif;margin:0;line-height:1.1;color:#032049;font-weight:700}
+.w{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+.bt{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 16px 'Nunito Sans',sans-serif;padding:15px 24px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+.bt:hover{transform:translateY(-2px)}.bt-y{background:#FFD21F;color:#032049;box-shadow:0 4px 0 #032049}.bt-o{border:2px solid #032049;color:#032049}
+.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:14px;grid-auto-flow:dense}
+.tl{position:relative;overflow:hidden;border-radius:6px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#fff}
+.tl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.tl:hover img{transform:scale(1.04)}
+.tl .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,32,73,0) 40%,rgba(3,32,73,.88) 100%)}
+.tl h3{position:relative;color:#fff;font-size:22px}.tl p{position:relative;margin:6px 0 0;font-size:15px;line-height:1.45;opacity:.92}
+.grande{animation:surge .5s ease both}@keyframes surge{from{opacity:0}to{opacity:1}}.grande h3{font-size:clamp(28px,2.8vw,40px)}.grande p{font-size:17px;max-width:440px}
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:14px}
+.fotos figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:#E9E1CC}.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:13.5px;color:#fff;background:linear-gradient(180deg,rgba(3,32,73,0),rgba(3,32,73,.8))}
+.navl{display:flex;gap:4px;list-style:none;margin:0;padding:0}.navl a{display:block;padding:10px 12px;text-decoration:none;font-weight:700;color:#FFFFFF;border-radius:8px}.navl a:hover{background:rgba(255,255,255,.14);color:#FFD21F}
+.burger,.barra-cel{display:none}
+.footer-privacidade{color:#C9D6EA}
+.flutua{animation:flutua 5s ease-in-out infinite}.flutua2{animation:flutua 6.5s ease-in-out -2s infinite}@keyframes flutua{50%{transform:translateY(-14px) rotate(8deg)}}
+.gira{animation:gira 18s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.fita{background:#FFD21F;border-top:2px solid #032049;border-bottom:2px solid #032049;overflow:hidden;padding:14px 0}.fita-t{display:flex;gap:26px;width:max-content;align-items:center;animation:corre 32s linear infinite;font:800 clamp(20px,2.2vw,28px) 'Alegreya',Georgia,serif;color:#032049;text-transform:uppercase}.fita:hover .fita-t{animation-play-state:paused}@keyframes corre{to{transform:translateX(-50%)}}
+.pol{transition:transform .35s}.pol:hover{transform:rotate(-2deg) scale(1.03);z-index:2}.pol:nth-child(even):hover{transform:rotate(2deg) scale(1.03)}
+.cz{transition:transform .25s}.cz:hover{transform:translateY(-6px)}.cz:hover .st{transform:rotate(72deg) scale(1.2)}.st{transition:transform .4s}
+.tl:hover .pop{transform:scale(1) rotate(0)}.pop{position:absolute;top:16px;right:16px;transform:scale(0) rotate(-90deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+@media (max-width:980px){.navl,.topo-bt{display:none !important}.burger{display:inline-flex}.cols>*{grid-column:1/-1 !important}.mos{grid-template-columns:repeat(2,minmax(0,1fr))}.fotos{grid-template-columns:repeat(2,minmax(0,1fr))}.linha{grid-template-columns:1fr !important}.ap{grid-template-columns:1fr !important}}
+@media (max-width:640px){.mos{grid-template-columns:1fr;grid-auto-rows:190px}.tl{grid-column:auto !important}.barra-cel{display:grid}.w{padding:0 20px}.rod{grid-template-columns:1fr !important}body{padding-bottom:70px}}
+@media (prefers-reduced-motion:reduce){.grande,.flutua,.flutua2,.gira,.fita-t{animation:none}.pol:hover,.cz:hover{transform:none}.bt:hover,.tl:hover img{transform:none}}
+
+.pular{position:absolute;left:-9999px;top:8px;z-index:50;background:#FFD21F;color:#032049;padding:10px 14px;border-radius:8px;font-weight:800}.pular:focus{left:12px}
+.menu-cel{display:none}.menu-cel.aberto{display:block}
+.aba{font:700 14px 'Nunito Sans',sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;border:1.5px solid #032049;background:transparent;color:#032049;min-height:40px}.aba[aria-pressed="true"]{background:#032049;color:#FFFDF7}
+.tl{background:#032049}.tl.grande{grid-column:span 2;grid-row:span 2;order:-1}.tl.largo{grid-column:span 2}
+a:focus-visible,button:focus-visible{outline:3px solid #FFD21F;outline-offset:3px}
 </style>
 </head>
 <body>
+<div style="width: 100%; background: #FBF7EC; overflow-x: clip">
+
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div style="width: 100%; background: #ffffff">
-
-<!-- Barra do topo -->
-<div style="background: #032049; color: #D5E0F0; font-size: 14px">
-  <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 42px; flex-wrap: wrap">
-    <div style="display: flex; gap: 22px; flex-wrap: wrap">
-      <a href="{{x:tel}}" style="color: #ffffff; text-decoration: none">{{s:telefone}}</a>
-    </div>
-    <a href="{{s:instagram_url}}" style="color: #FFD21F; text-decoration: none; font-weight: 700">{{s:instagram}}</a>
-  </div>
-</div>
-
-<!-- Cabeçalho -->
-<header class="cabecalho" style="background: #ffffff; border-bottom: 1px solid #DCE3EC">
-  <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px">
-    <a href="index.html" style="display: flex; align-items: center; text-decoration: none; padding: 8px 0">
-      <img src="assets/gdecom/home/logo-gdecom.png" alt="GDECOM — Grupo de Desenvolvimento Comunitário" width="441" height="253" style="display: block; height: 68px; width: auto">
-    </a>
-    <nav aria-label="Principal" style="display: flex; align-items: center; gap: 8px">
-      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-principal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
-      <ul class="navlinks" id="menu-principal">
-        <li><a href="index.html" aria-current="page" style="display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font: 600 15px 'Nunito Sans', sans-serif; color: #063B7A; background: #EEF3FC">Início</a></li>
-        <li><a href="historia/index.html" style="display: block; padding: 10px 14px; text-decoration: none; font: 600 15px 'Nunito Sans', sans-serif; color: #1E2A3A">Quem somos</a></li>
-        <li class="tem-sub"><a href="#programas" style="display: block; padding: 10px 14px; text-decoration: none; font: 600 15px 'Nunito Sans', sans-serif; color: #1E2A3A">Programas</a><button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-programas" aria-label="Abrir a lista de programas">▾</button>
-          <ul class="sub" id="sub-programas">
-            <li><a href="programas/creche-educacao-infantil/index.html">Creche Patatí-Patatá</a></li>
-            <li><a href="artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html">Atendimento Educacional Integrado</a></li>
-            <li><a href="artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html">SCFV para adolescentes</a></li>
-            <li><a href="artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html">Programa Maior Cuidado</a></li>
-            <li><a href="artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html">Qualificação Profissional</a></li>
-          </ul>
-        </li>
-        <li><a href="#projetos" style="display: block; padding: 10px 14px; text-decoration: none; font: 600 15px 'Nunito Sans', sans-serif; color: #1E2A3A">Projetos</a></li>
-        <li><a href="#ajudar" style="display: block; padding: 10px 14px; text-decoration: none; font: 600 15px 'Nunito Sans', sans-serif; color: #1E2A3A">Como ajudar</a></li>
-        <li><a href="transparencia/index.html" style="display: block; padding: 10px 14px; text-decoration: none; font: 600 15px 'Nunito Sans', sans-serif; color: #1E2A3A">Transparência</a></li>
-        <li class="so-celular"><a href="fale-com-a-gente/index.html" style="display: block; padding: 10px 14px; text-decoration: none; font: 700 15px 'Nunito Sans', sans-serif; color: #063B7A">Fale com a gente</a></li>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="est-a" viewBox="0 0 40 44"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></symbol><symbol id="est-b" viewBox="0 0 40 44"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></symbol></defs></svg>
+<!-- Cabeçalho fixo -->
+<header style="position: sticky; top: 0; z-index: 20">
+  <div style="background: #063B7A">
+  <div class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px">
+    <a href="#topo" style="display: flex; align-items: center; background: #FFFFFF; border-radius: 40px; padding: 6px 16px; box-shadow: 0 6px 18px rgba(0,0,0,.18)"><img width="441" height="253" src="assets/gdecom/home/logo-gdecom.png" alt="GDECOM — Grupo de Desenvolvimento Comunitário" style="height: 50px; width: auto; display: block"></a>
+    <nav aria-label="Principal" style="display: flex; align-items: center; gap: 10px">
+      <ul class="navl">
+        <li><a href="#programas">Programas</a></li>
+        <li><a href="historia/index.html">Nossa história</a></li>
+        <li><a href="#vida">Fotos</a></li>
+        <li><a href="#apoiar">Como apoiar</a></li>
+        <li><a href="fale-com-a-gente/index.html">Contato</a></li>
       </ul>
-      <a class="cta-topo" href="fale-com-a-gente/index.html" style="background: #FFD21F; color: #063B7A; text-decoration: none; font: 700 15px 'Nunito Sans', sans-serif; padding: 12px 22px; border-radius: 10px; white-space: nowrap">Fale com a gente</a>
+      <a class="bt topo-bt" href="#programas" style="padding: 11px 18px; font-size: 15px; border: 2px solid rgba(255,255,255,.8); color: #FFFFFF">Quero participar</a>
+      <a class="bt topo-bt" href="#apoiar" style="padding: 11px 20px; font-size: 15px; background: #FFD21F; color: #032049">Quero apoiar ★</a>
+      <button type="button" class="burger menu-btn" aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir menu" style="align-items: center; gap: 8px; background: #FFD21F; color: #032049; border: 0; border-radius: 999px; padding: 12px 18px; font: 800 15px 'Nunito Sans', sans-serif; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu
+      </button>
     </nav>
   </div>
+  </div>
+  <div id="menu-cel" class="menu-cel" style="border-top: 1px solid #E6DDC6; background: #FFFDF7">
+      <div class="w" style="display: flex; flex-direction: column; padding-top: 10px; padding-bottom: 22px">
+        <a href="#programas" style="padding: 14px 0; border-bottom: 1px solid #EDE5D0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Programas</a>
+        <a href="historia/index.html" style="padding: 14px 0; border-bottom: 1px solid #EDE5D0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Nossa história</a>
+        <a href="#vida" style="padding: 14px 0; border-bottom: 1px solid #EDE5D0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Fotos</a>
+        <a href="#apoiar" style="padding: 14px 0; border-bottom: 1px solid #EDE5D0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Como apoiar</a>
+        <a href="fale-com-a-gente/index.html" style="padding: 14px 0; text-decoration: none; font: 700 19px 'Alegreya', Georgia, serif; color: #032049">Contato</a>
+      </div>
+    </div>
+  <div aria-hidden="true" style="position: relative; height: 36px; pointer-events: none">
+    <svg viewBox="0 0 1280 36" preserveAspectRatio="none" style="display: block; width: 100%; height: 36px; margin-top: -1px"><path d="M0 0H1280V10C1120 36 960 34 800 18S480 0 320 16 120 36 0 14Z" fill="#063B7A"></path><path d="M0 14C120 36 240 36 320 16S640 0 800 18 1120 36 1280 10" fill="none" stroke="#FFD21F" stroke-width="5" vector-effect="non-scaling-stroke"></path></svg>
+    <svg class="flutua2" width="36" height="40" viewBox="0 0 40 44" aria-hidden="true" style="position: absolute; left: 18%; top: -14px"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    <svg class="flutua2" width="30" height="33" viewBox="0 0 40 44" aria-hidden="true" style="position: absolute; left: 47%; top: -18px; animation-delay: -1s"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    <svg class="flutua2" width="36" height="40" viewBox="0 0 40 44" aria-hidden="true" style="position: absolute; left: 76%; top: -4px; animation-delay: -3s"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FCD86F" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></svg>
+  </div>
 </header>
+
 <main id="conteudo">
-
-<!-- Herói em carrossel -->
-<section id="topo" style="background: #EEF3FC; padding: 56px 0 0; position: relative; overflow: hidden">
-  <div style="position: absolute; width: 520px; height: 520px; border-radius: 50%; border: 60px solid rgba(6,59,122,.04); left: -220px; top: -200px"></div>
-  <div class="wrap" style="position: relative">
-    <div class="g2 slide" style="align-items: center">
-      <div>
-        <span style="display: inline-block; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #063B7A; background: #FFD21F; padding: 6px 12px; border-radius: 30px; margin-bottom: 18px">Desde 1980 em Belo Horizonte</span>
-        <h1 style="font-size: clamp(34px, 4.6vw, 58px); font-weight: 700; color: #063B7A; margin-bottom: 18px">Desenvolvimento que nasce da comunidade.</h1>
-        <p style="font-size: 18px; line-height: 1.65; color: #4F5B6B; margin: 0 0 30px; max-width: 520px">Trabalhamos lado a lado com crianças, adolescentes, jovens e famílias para ampliar direitos e abrir caminhos.</p>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap">
-          <a class="btn" href="#programas" style="background: #FFD21F; color: #063B7A; text-decoration: none; font: 700 16px 'Nunito Sans', sans-serif; padding: 14px 26px; border-radius: 40px">Conheça nossos programas</a>
-          <a class="btn" href="#ajudar" style="background: #ffffff; color: #063B7A; text-decoration: none; font: 700 16px 'Nunito Sans', sans-serif; padding: 12px 24px; border-radius: 40px; border: 2px solid #063B7A">Como ajudar</a>
-        </div>
-      </div>
-      <div class="colagem" style="position: relative; min-height: 440px">
-        <div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #FFD21F; right: -20px; top: -10px"></div>
-        <div class="foto" style="position: absolute; left: 0; top: 30px; width: 78%; height: 340px; border-radius: 28px; box-shadow: 0 24px 50px rgba(6,59,122,.18)"><img src="assets/gdecom/home/hero-familia.webp" alt="Crianças, jovens e uma avó sorrindo juntos em Belo Horizonte" fetchpriority="high" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <div class="foto flutua" style="position: absolute; right: 0; bottom: 0; width: 46%; height: 200px; border-radius: 22px; border: 6px solid #ffffff; box-shadow: 0 18px 40px rgba(6,59,122,.2)"><img src="assets/gdecom/home/creche-fantasia.webp" alt="Crianças da creche fantasiadas na sala de aula" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <svg class="gira" width="54" height="54" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: -18px; bottom: 40px"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#063B7A"></path></svg>
+<!-- Topo -->
+<section id="topo" style="padding: 40px 0 80px; margin-top: -36px; position: relative; overflow: hidden">
+  <svg class="gira" width="300" height="330"  aria-hidden="true" style="position: absolute; left: -120px; bottom: -110px; opacity: .14" viewBox="0 0 40 44"><use href="#est-a"></use></svg>
+  <div class="w cols" style="align-items: end; row-gap: 40px">
+    <div style="grid-column: 1 / span 6">
+      <p style="margin: 0 0 22px; font-weight: 700; font-size: 15px; color: #5A6478">Bairro Suzana, Belo Horizonte · desde 1980</p>
+      <h1 style="font-size: clamp(42px, 5.4vw, 76px); font-weight: 800; letter-spacing: -.015em">Pessoas com pessoas constroem <span style="background: linear-gradient(transparent 58%, #FFD21F 58%, #FFD21F 92%, transparent 92%); padding: 0 .06em">amanhãs</span> melhores.</h1>
+      <p style="margin: 26px 0 34px; font-size: 19px; line-height: 1.6; color: #3A465C; max-width: 520px">Criado por moradores das Vilas Vietnã, Carioca, Suzana e Primeiro de Maio, o GDECOM mantém hoje creche, apoio escolar, convivência para adolescentes, cuidado de pessoas idosas e cursos gratuitos.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <a class="bt bt-y" href="#programas">Quero participar</a>
+        <a class="bt bt-o" href="#apoiar">Quero apoiar</a>
       </div>
     </div>
-    <div style="height: 96px"></div>
-  </div>
-  <svg viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 70px"><path d="M0 70V30C240 70 480 0 720 22s480 48 720 8v40z" fill="#ffffff"></path></svg>
-</section>
-
-<!-- Para quem -->
-<div style="margin-top: -40px; position: relative">
-  <h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Para quem trabalhamos</h2>
-  <div class="wrap g3 rv">
-    <div class="card" style="background: #ffffff; border-radius: 18px; padding: 26px; box-shadow: 0 10px 30px rgba(6,59,122,.10); display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #FFF0B3; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"></circle><path d="M7 21v-4a5 5 0 0 1 10 0v4"></path></svg></span><h3 style="font-size: 20px">Crianças</h3></div>
-      <p style="margin: 0; color: #4F5B6B; font-size: 15.5px; line-height: 1.55">Brincar, aprender e crescer com segurança.</p>
-      <a href="#programas" data-ir-filtro="criancas" style="margin-top: auto; font-weight: 700; color: #063B7A; text-decoration: none">Ver programas →</a>
-    </div>
-    <div class="card" style="background: #ffffff; border-radius: 18px; padding: 26px; box-shadow: 0 10px 30px rgba(6,59,122,.10); display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #DCE7F7; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span><h3 style="font-size: 20px">Adolescentes e jovens</h3></div>
-      <p style="margin: 0; color: #4F5B6B; font-size: 15.5px; line-height: 1.55">Convivência, cultura, esporte e caminhos para o primeiro trabalho.</p>
-      <a href="#programas" data-ir-filtro="jovens" style="margin-top: auto; font-weight: 700; color: #063B7A; text-decoration: none">Ver programas →</a>
-    </div>
-    <div class="card" style="background: #ffffff; border-radius: 18px; padding: 26px; box-shadow: 0 10px 30px rgba(6,59,122,.10); display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #FBE3EA; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"></path></svg></span><h3 style="font-size: 20px">Famílias e pessoas idosas</h3></div>
-      <p style="margin: 0; color: #4F5B6B; font-size: 15.5px; line-height: 1.55">Apoio em casa para pessoas idosas e para quem está ao lado delas.</p>
-      <a href="#programas" data-ir-filtro="familias" style="margin-top: auto; font-weight: 700; color: #063B7A; text-decoration: none">Ver programas →</a>
-    </div>
-  </div>
-</div>
-
-<!-- Quem somos -->
-<section id="quem-somos" style="padding: 96px 0">
-  <div class="wrap">
-    <div class="g2" style="align-items: start">
-      <div>
-        <span style="display: inline-flex; align-items: center; gap: 10px; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #063B7A; margin-bottom: 14px"><span aria-hidden="true" style="width: 24px; height: 3px; border-radius: 2px; background: #FFD21F"></span>Quem somos</span>
-        <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 700">Pessoas com pessoas constroem amanhãs melhores</h2>
-        <img class="rv" src="assets/gdecom/home/quem-somos.webp" alt="Educador do GDECOM com crianças e jovens da comunidade" loading="lazy" style="display: block; width: 100%; max-width: 517px; height: auto; margin-top: 28px">
-      </div>
-      <div style="font-size: 17px; line-height: 1.7; color: #4F5B6B">
-        <p style="margin: 0 0 16px">O GDECOM é uma Organização da Sociedade Civil sem fins lucrativos. Levamos educação, proteção social e oportunidades a quem vive em situação de vulnerabilidade.</p>
-        <p style="margin: 0 0 24px">Atuamos com assistência social, educação e juventudes, em rede com a comunidade, o poder público e organizações parceiras.</p>
-        <a href="historia/index.html" style="display: inline-block; color: #063B7A; text-decoration: none; font: 700 16px 'Nunito Sans', sans-serif; padding: 11px 22px; border-radius: 10px; border: 2px solid #063B7A">Conheça nossa história</a>
-      </div>
-    </div>
-    <div class="g3 rv" style="margin-top: 56px">
-      <article style="border-top: 3px solid #FFD21F; padding: 22px 4px 0">
-        <span style="font: 700 34px 'Roboto Slab', serif; color: #063B7A; opacity: .18; line-height: 1">01</span>
-        <h3 style="font-size: 20px; margin: 6px 0 8px">Pessoas no centro</h3>
-        <p style="margin: 0; color: #4F5B6B; font-size: 16px; line-height: 1.6">Cada pessoa acolhida pelo nome, com escuta e vínculo.</p>
-      </article>
-      <article style="border-top: 3px solid #FFD21F; padding: 22px 4px 0">
-        <span style="font: 700 34px 'Roboto Slab', serif; color: #063B7A; opacity: .18; line-height: 1">02</span>
-        <h3 style="font-size: 20px; margin: 6px 0 8px">Comunidades mais fortes</h3>
-        <p style="margin: 0; color: #4F5B6B; font-size: 16px; line-height: 1.6">Trabalho feito junto com o território, fortalecendo quem já faz a comunidade acontecer.</p>
-      </article>
-      <article style="border-top: 3px solid #FFD21F; padding: 22px 4px 0">
-        <span style="font: 700 34px 'Roboto Slab', serif; color: #063B7A; opacity: .18; line-height: 1">03</span>
-        <h3 style="font-size: 20px; margin: 6px 0 8px">Oportunidades reais</h3>
-        <p style="margin: 0; color: #4F5B6B; font-size: 16px; line-height: 1.6">Educação, cultura, esporte e qualificação para seguir em frente.</p>
-      </article>
-    </div>
+    <figure style="grid-column: 7 / span 6; margin: 0; position: relative">
+      <img width="960" height="587" src="assets/gdecom/home/hero-familia.webp" alt="Jovem com caderno, menina com mochila, rapaz e uma avó sorrindo juntos com Belo Horizonte ao pôr do sol" style="display: block; width: 100%; height: 460px; object-fit: cover; object-position: center 30%; border-radius: 6px">
+      <svg class="flutua" width="70" height="77"  aria-hidden="true" style="position: absolute; left: -26px; top: -24px" viewBox="0 0 40 44"><use href="#est-a"></use></svg>
+      <svg class="flutua2" width="46" height="51"  aria-hidden="true" style="position: absolute; right: -14px; top: 120px" viewBox="0 0 40 44"><use href="#est-b"></use></svg>
+      <svg class="flutua" width="58" height="64"  aria-hidden="true" style="position: absolute; right: 40px; bottom: -26px" viewBox="0 0 40 44"><use href="#est-a"></use></svg>
+      <figcaption style="margin-top: 14px; font-size: 14px; color: #5A6478">Crianças, jovens, famílias e pessoas idosas: quem o GDECOM acompanha.</figcaption>
+    </figure>
   </div>
 </section>
+
+<div class="fita" aria-hidden="true"><div class="fita-t"><span>Comunidade</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg><span>Educação</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-b"></use></svg><span>Cuidado</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg><span>Juventude</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg><span>Oportunidades</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-b"></use></svg><span>Sonhos</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg><span>Realidade</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg><span>Comunidade</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-b"></use></svg><span>Educação</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg><span>Cuidado</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg><span>Juventude</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-b"></use></svg><span>Oportunidades</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg><span>Sonhos</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg><span>Realidade</span><svg width="26" height="29"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-b"></use></svg></div></div>
 
 <!-- Programas -->
-<section id="programas" style="background: #F4F6F9; padding: 96px 0">
-  <div class="wrap">
-    <div style="text-align: center">
-      <span style="display: inline-flex; align-items: center; gap: 10px; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #063B7A; margin-bottom: 14px"><span aria-hidden="true" style="width: 24px; height: 3px; border-radius: 2px; background: #FFD21F"></span>O que fazemos</span>
-      <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 12px">Nossos programas</h2>
-      <p style="font-size: 18px; color: #4F5B6B; max-width: 640px; margin: 0 auto">Da primeira infância à terceira idade.</p>
-      <div role="group" aria-label="Filtrar programas por público" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px">
-        <button type="button" class="aba-filtro" data-filtro="todos" aria-pressed="true">Todos</button>
-        <button type="button" class="aba-filtro" data-filtro="criancas" aria-pressed="false">Crianças</button>
-        <button type="button" class="aba-filtro" data-filtro="jovens" aria-pressed="false">Adolescentes e jovens</button>
-        <button type="button" class="aba-filtro" data-filtro="familias" aria-pressed="false">Famílias e pessoas idosas</button>
+<section id="programas" style="padding: 40px 0 100px">
+  <span id="servicos" aria-hidden="true" style="display: block; height: 0; position: relative; top: -40px"></span>
+  <div class="w">
+    <div class="cols" style="align-items: end; margin-bottom: 28px; row-gap: 14px">
+      <h2 style="grid-column: 1 / span 7; font-size: clamp(32px, 3.6vw, 50px); display: flex; align-items: center; gap: 14px">O que a gente faz <svg class="gira" width="44" height="48"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg></h2>
+      <p style="grid-column: 8 / span 5; margin: 0; font-size: 17px; line-height: 1.55; color: #3A465C">Cinco programas e dois projetos, da primeira infância às pessoas idosas.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px">
+      <button type="button" class="aba" data-i="0" aria-pressed="true">Creche</button><button type="button" class="aba" data-i="1" aria-pressed="false">Atendimento Educacional</button><button type="button" class="aba" data-i="2" aria-pressed="false">SCFV</button><button type="button" class="aba" data-i="3" aria-pressed="false">Maior Cuidado</button><button type="button" class="aba" data-i="4" aria-pressed="false">Qualificação</button><button type="button" class="aba" data-i="5" aria-pressed="false">Vôlei</button><button type="button" class="aba" data-i="6" aria-pressed="false">CONECSONS</button>
+      <button type="button" class="pausa" aria-pressed="false" style="margin-left: auto; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 10px 4px; font: 700 14px 'Nunito Sans', sans-serif; color: #063B7A; cursor: pointer; text-decoration: underline">Ⅱ Pausar destaques</button>
+    </div>
+    <div class="mos" id="mosaico"><a class="tl" data-i="0" href="programas/creche-educacao-infantil/index.html"><img src="assets/gdecom/home/creche-pintura.webp" width="1000" height="750" alt="Crianças da creche pintando juntas no tapete com a educadora" loading="lazy"><div class="veu"></div><svg class="pop" width="40" height="44" aria-hidden="true" viewBox="0 0 40 44"><use href="#est-a"></use></svg><h3>Creche Patatí-Patatá</h3><p>Educação infantil com rotina, afeto e muitas descobertas.</p></a><a class="tl" data-i="1" href="artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html"><img src="assets/gdecom/home/atendimento-educacional.webp" width="780" height="439" alt="Crianças estudando em grupo com educadoras" loading="lazy"><div class="veu"></div><svg class="pop" width="40" height="44" aria-hidden="true" viewBox="0 0 40 44"><use href="#est-a"></use></svg><h3>Atendimento Educacional Integrado</h3><p>Apoio à aprendizagem, à inclusão e ao desenvolvimento das crianças.</p></a><a class="tl" data-i="2" href="artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html"><img src="assets/gdecom/home/galeria-dinamica.webp" width="497" height="492" alt="Adolescentes rindo durante dinâmica de grupo" loading="lazy"><div class="veu"></div><svg class="pop" width="40" height="44" aria-hidden="true" viewBox="0 0 40 44"><use href="#est-a"></use></svg><h3>SCFV para adolescentes</h3><p>Convivência e fortalecimento de vínculos, de 15 a 17 anos.</p></a><a class="tl" data-i="3" href="artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html"><img src="assets/gdecom/home/maior-cuidado.webp" width="780" height="439" alt="Cuidadora do Programa Maior Cuidado conversando com uma senhora em casa" loading="lazy"><div class="veu"></div><svg class="pop" width="40" height="44" aria-hidden="true" viewBox="0 0 40 44"><use href="#est-a"></use></svg><h3>Programa Maior Cuidado</h3><p>Cuidado, acompanhamento e proteção social para famílias e pessoas idosas.</p></a><a class="tl" data-i="4" href="artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html"><img src="assets/gdecom/home/qualificacao.webp" width="780" height="439" alt="Alunos em aulas de informática, barbearia, cuidado de idosos e estética" loading="lazy"><div class="veu"></div><svg class="pop" width="40" height="44" aria-hidden="true" viewBox="0 0 40 44"><use href="#est-a"></use></svg><h3>Qualificação Profissional</h3><p>Cursos gratuitos para gerar renda e chegar ao trabalho.</p></a><a class="tl" data-i="5" href="servico-de-convivencia/volei/index.html"><img src="assets/gdecom/home/volei-equipe.webp" width="768" height="653" alt="Time de vôlei do GDECOM reunido na quadra" loading="lazy"><div class="veu"></div><svg class="pop" width="40" height="44" aria-hidden="true" viewBox="0 0 40 44"><use href="#est-a"></use></svg><h3>Vôlei</h3><p>Esporte para disciplina, convivência e trabalho em equipe.</p></a><a class="tl" data-i="6" href="artigos/arte-como-caminho-de-pertencimento-e-transformacao-social/index.html"><img src="assets/gdecom/home/conecsons.webp" width="493" height="334" alt="Jovens no estúdio do CONECSONS, um deles de fones de ouvido" loading="lazy"><div class="veu"></div><svg class="pop" width="40" height="44" aria-hidden="true" viewBox="0 0 40 44"><use href="#est-a"></use></svg><h3>CONECSONS-CRJ</h3><p>Formação musical e gravação para jovens artistas de BH.</p></a></div>
+  </div>
+</section>
+
+<!-- Nossa história -->
+<section id="historia" style="background: #032049; color: #DCE6F4; padding: 100px 0; position: relative; overflow: hidden">
+  <span id="quemsomos" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 1px; height: 1px"></span>
+  <svg class="flutua" width="84" height="92" viewBox="0 0 40 44" aria-hidden="true" style="position: absolute; left: 40%; top: 230px"><path d="M17.2 19.4 L1.4 20.6 L14.8 25.4 L8.6 42.6 L20 32.4 L31.4 42.6 L25.2 25.4 L38.6 19.6 L22.8 19.4 Z" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1" stroke-linejoin="round"></path><ellipse cx="20" cy="10.4" rx="8" ry="9.6" fill="#FFFFFF" stroke="#1A3A8F" stroke-width="2.1"></ellipse><ellipse cx="17.7" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><ellipse cx="22.3" cy="8" rx=".75" ry="1.35" fill="#1A3A8F"></ellipse><path d="M14.4 11.8 Q20 17.6 25.6 11.8" fill="none" stroke="#1A3A8F" stroke-width="1.6" stroke-linecap="round"></path></svg>
+  <svg width="16" height="18"  aria-hidden="true" style="position: absolute; left: 8%; top: 90px" viewBox="0 0 40 44"><use href="#est-a"></use></svg>
+  <svg width="12" height="13"  aria-hidden="true" style="position: absolute; left: 46%; top: 40px" viewBox="0 0 40 44"><use href="#est-a"></use></svg>
+  <svg width="20" height="22"  aria-hidden="true" style="position: absolute; right: 30%; bottom: 70px" viewBox="0 0 40 44"><use href="#est-b"></use></svg>
+  <div class="w">
+    <div class="cols" style="row-gap: 24px">
+      <h2 style="grid-column: 1 / span 6; color: #FFFDF7; font-size: clamp(34px, 4vw, 56px)">Nascemos na comunidade, em 1980.</h2>
+      <div style="grid-column: 8 / span 5; font-size: 18px; line-height: 1.65">
+        <p style="margin: 0 0 16px">Nos anos 1980, as famílias das Vilas Vietnã, Carioca, Suzana e Primeiro de Maio não tinham onde deixar os filhos com segurança enquanto trabalhavam.</p>
+        <p style="margin: 0">A própria comunidade resolveu mudar isso, com união, solidariedade e recursos próprios. Daí vem a força de ser Desenvolvimento Comunitário.</p>
+        <p style="margin: 22px 0 0"><a href="historia/index.html" style="color: #FFD21F; font-weight: 800">Conheça a nossa história completa →</a></p>
       </div>
     </div>
-    <div class="g3 rv" style="margin-top: 48px">
-      <div class="programa" data-publico="criancas" style="display: contents">
-      <article class="card destaque" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="foto" style="height: 300px"><img src="assets/gdecom/home/creche-bebes.webp" alt="Educadora brincando com bebês na creche" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <div style="padding: 24px; display: flex; flex-direction: column; flex: 1">
-          <span style="width: 34px; height: 5px; border-radius: 5px; background: #FFD21F; margin-bottom: 14px"></span>
-          <h3 style="font-size: 20px; margin-bottom: 8px">Creche Patatí-Patatá</h3>
-          <p style="margin: 0 0 16px; color: #4F5B6B; font-size: 15.5px; line-height: 1.6">Educação infantil com práticas pedagógicas, rotina e atividades para o desenvolvimento das crianças.</p>
-          <a href="programas/creche-educacao-infantil/index.html" style="margin-top: auto; font-weight: 700; text-decoration: none">Saiba mais<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> sobre Creche Patatí-Patatá</span> →</a>
-        </div>
-      </article>
+    <div class="linha" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 64px; border-top: 2px dashed #FFD21F; padding-top: 26px; position: relative">
+      <div><p style="margin: 0 0 8px; font: 800 28px 'Alegreya', Georgia, serif; color: #FFD21F">Anos 1980</p><p style="margin: 0; font-size: 16px; line-height: 1.6">Falta de espaço seguro para as crianças enquanto as famílias trabalham.</p></div>
+      <div><p style="margin: 0 0 8px; font: 800 28px 'Alegreya', Georgia, serif; color: #FFD21F">Mobilização</p><p style="margin: 0; font-size: 16px; line-height: 1.6">Moradores se organizam e fundam o Grupo de Desenvolvimento Comunitário.</p></div>
+      <div><p style="margin: 0 0 8px; font: 800 28px 'Alegreya', Georgia, serif; color: #FFD21F">Hoje</p><p style="margin: 0; font-size: 16px; line-height: 1.6">Cinco programas e dois projetos, em rede com o poder público e parceiros.</p></div>
+    </div>
+    <div class="linha" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 64px">
+      <div><b style="display: block; font: 800 clamp(48px, 5vw, 72px)/1 'Alegreya', Georgia, serif; color: #FFFDF7"><span class="conta" data-alvo="46">46</span></b><span style="font-size: 15px">anos de história</span></div>
+      <div><b style="display: block; font: 800 clamp(48px, 5vw, 72px)/1 'Alegreya', Georgia, serif; color: #FFFDF7"><span class="conta" data-alvo="4">4</span></b><span style="font-size: 15px">vilas de origem</span></div>
+      <div><b style="display: block; font: 800 clamp(48px, 5vw, 72px)/1 'Alegreya', Georgia, serif; color: #FFFDF7"><span class="conta" data-alvo="7">7</span></b><span style="font-size: 15px">programas e projetos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- A vida acontece aqui -->
+<section id="vida" style="padding: 100px 0 90px">
+  <div class="w">
+    <div class="cols" style="align-items: end; margin-bottom: 30px; row-gap: 14px">
+      <h2 style="grid-column: 1 / span 7; font-size: clamp(32px, 3.6vw, 50px); display: flex; align-items: center; gap: 14px">A vida acontece aqui <svg class="flutua" width="44" height="48"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg></h2>
+      <a href="{{s:instagram_url}}" style="grid-column: 9 / span 4; justify-self: end; font-weight: 800; font-size: 16px">Mais no Instagram @gdecom, 3,8 mil seguidores</a>
+    </div>
+    <div class="fotos">
+      <figure class="pol" style="grid-column: span 2; grid-row: span 2"><img width="800" height="600" src="assets/gdecom/home/galeria-bercario.webp" alt="Educadora brincando em roda com bebês no berçário da creche" loading="lazy"><figcaption>Roda no berçário da Creche Patatí-Patatá.</figcaption><svg class="flutua2" width="54" height="59"  aria-hidden="true" style="position: absolute; top: 14px; left: 14px" viewBox="0 0 40 44"><use href="#est-a"></use></svg></figure>
+      <figure class="pol"><img width="600" height="1067" src="assets/gdecom/home/galeria-maio-laranja.webp" alt="Crianças e educadoras da creche na campanha Maio Laranja" loading="lazy" style="object-position: center 35%"><figcaption>Campanha Maio Laranja.</figcaption></figure>
+      <figure class="pol"><img width="640" height="853" src="assets/gdecom/home/creche-horta.webp" alt="Crianças da creche mexendo na terra da horta" loading="lazy"><figcaption>Horta da creche.</figcaption></figure>
+      <figure class="pol"><img width="800" height="600" src="assets/gdecom/home/galeria-formatura.webp" alt="Formatura das crianças da creche com a professora" loading="lazy"><figcaption>Formatura da turma.</figcaption><svg class="flutua" width="42" height="46"  aria-hidden="true" style="position: absolute; top: 10px; right: 10px" viewBox="0 0 40 44"><use href="#est-b"></use></svg></figure>
+      <figure class="pol"><img width="675" height="544" src="assets/gdecom/home/galeria-caminhada.webp" alt="Adolescentes do SCFV em caminhada pelo bairro" loading="lazy"><figcaption>SCFV em caminhada pela cidade.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Causas: linha do ano -->
+<section id="causas" style="background: #F3ECDA; padding: 90px 0">
+  <div class="w">
+    <h2 style="font-size: clamp(30px, 3.2vw, 44px); margin-bottom: 10px">Causas que a gente abraça</h2>
+    <p style="margin: 0 0 44px; font-size: 17px; color: #3A465C; max-width: 620px">Datas que marcam a nossa luta por direitos, respeito e oportunidade.</p>
+    <ol class="linha" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; border-top: 2px solid #032049">
+      <li class="cz" style="padding-top: 22px; position: relative"><svg class="st" width="30" height="33"  aria-hidden="true" style="position: absolute; top: -16px; left: -6px" viewBox="0 0 40 44"><use href="#est-a"></use></svg><b style="display: block; font: 800 26px 'Alegreya', Georgia, serif; color: #032049">6 nov</b><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">Homens pelo fim da violência contra as mulheres.</p></li>
+      <li class="cz" style="padding-top: 22px; position: relative"><svg class="st" width="30" height="33"  aria-hidden="true" style="position: absolute; top: -16px; left: -6px" viewBox="0 0 40 44"><use href="#est-a"></use></svg><b style="display: block; font: 800 26px 'Alegreya', Georgia, serif; color: #032049">20 nov</b><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">Consciência Negra: combater o racismo também é acolher e garantir direitos.</p></li>
+      <li class="cz" style="padding-top: 22px; position: relative"><svg class="st" width="30" height="33"  aria-hidden="true" style="position: absolute; top: -16px; left: -6px" viewBox="0 0 40 44"><use href="#est-b"></use></svg><b style="display: block; font: 800 26px 'Alegreya', Georgia, serif; color: #032049">1º dez</b><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">Luta contra a AIDS: informação e cuidado também protegem.</p></li>
+      <li class="cz" style="padding-top: 22px; position: relative"><svg class="st" width="30" height="33"  aria-hidden="true" style="position: absolute; top: -16px; left: -6px" viewBox="0 0 40 44"><use href="#est-a"></use></svg><b style="display: block; font: 800 26px 'Alegreya', Georgia, serif; color: #032049">3 dez</b><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">Pessoa com Deficiência: inclusão é direito, não favor.</p></li>
+      <li class="cz" style="padding-top: 22px; position: relative"><svg class="st" width="30" height="33"  aria-hidden="true" style="position: absolute; top: -16px; left: -6px" viewBox="0 0 40 44"><use href="#est-a"></use></svg><b style="display: block; font: 800 26px 'Alegreya', Georgia, serif; color: #032049">5 dez</b><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">Voluntariado e Acessibilidade.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Como apoiar -->
+<section id="apoiar" style="padding: 100px 0">
+  <div class="w cols" style="row-gap: 36px; align-items: start">
+    <div style="grid-column: 1 / span 5">
+      <h2 style="font-size: clamp(32px, 3.6vw, 50px); margin-bottom: 18px">Como apoiar</h2>
+      <p style="margin: 0 0 26px; font-size: 18px; line-height: 1.6; color: #3A465C">Toda ajuda vira cuidado, educação e oportunidade aqui no bairro.</p>
+      <div style="position: relative"><img width="535" height="742" src="assets/gdecom/home/galeria-educadora.webp" alt="Educadora do GDECOM rindo, com a camisa da instituição" loading="lazy" style="display: block; width: 100%; height: 340px; object-fit: cover; object-position: center 25%; border-radius: 6px"><svg class="flutua" width="64" height="70"  aria-hidden="true" style="position: absolute; right: -18px; bottom: -20px" viewBox="0 0 40 44"><use href="#est-b"></use></svg></div>
+    </div>
+    <div class="ap" style="grid-column: 7 / span 6; display: grid; grid-template-columns: 1fr; gap: 0">
+      <div style="padding: 0 0 28px; border-bottom: 1px solid #E0D6BE">
+        <h3 style="font-size: 28px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px"><svg width="30" height="33"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg>Doe</h3>
+        <p style="margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: #3A465C">Materiais pedagógicos, alimentação e cursos dependem de doações.</p>
+        <a class="bt bt-y" href="mailto:{{s:email}}?subject=Quero%20doar%20para%20o%20GDECOM">Quero doar</a>
       </div>
-      <div class="programa" data-publico="criancas" style="display: contents">
-      <article class="card" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="foto" style="height: 190px"><img src="assets/gdecom/home/atendimento-educacional.webp" alt="Crianças estudando em grupo com educadoras" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <div style="padding: 24px; display: flex; flex-direction: column; flex: 1">
-          <span style="width: 34px; height: 5px; border-radius: 5px; background: #063B7A; margin-bottom: 14px"></span>
-          <h3 style="font-size: 20px; margin-bottom: 8px">Atendimento Educacional Integrado</h3>
-          <p style="margin: 0 0 16px; color: #4F5B6B; font-size: 15.5px; line-height: 1.6">Apoio à aprendizagem, à inclusão e ao desenvolvimento de crianças.</p>
-          <a href="artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html" style="margin-top: auto; font-weight: 700; text-decoration: none">Saiba mais<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> sobre Atendimento Educacional Integrado</span> →</a>
-        </div>
-      </article>
+      <div style="padding: 28px 0; border-bottom: 1px solid #E0D6BE">
+        <h3 style="font-size: 28px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px"><svg width="30" height="33"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-a"></use></svg>Seja voluntário</h3>
+        <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.6; color: #3A465C">Oficinas, eventos, reforço escolar ou a rotina dos programas: seu tempo faz parte dessa história.</p>
+        <a href="mailto:{{s:email}}?subject=Quero%20ser%20volunt%C3%A1rio" style="font-weight: 800">Quero ser voluntário →</a>
       </div>
-      <div class="programa" data-publico="jovens" style="display: contents">
-      <article class="card" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="foto" style="height: 190px"><img src="assets/gdecom/home/scfv-musica-arte.webp" alt="Adolescentes em atividades de música e arte" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <div style="padding: 24px; display: flex; flex-direction: column; flex: 1">
-          <span style="width: 34px; height: 5px; border-radius: 5px; background: #2E8B57; margin-bottom: 14px"></span>
-          <h3 style="font-size: 20px; margin-bottom: 8px">SCFV para adolescentes</h3>
-          <p style="margin: 0 0 16px; color: #4F5B6B; font-size: 15.5px; line-height: 1.6">Serviço de convivência e fortalecimento de vínculos para adolescentes de 15 a 17 anos.</p>
-          <a href="artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html" style="margin-top: auto; font-weight: 700; text-decoration: none">Saiba mais<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> sobre SCFV para adolescentes</span> →</a>
-        </div>
-      </article>
-      </div>
-      <div class="programa" data-publico="familias" style="display: contents">
-      <article class="card" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="foto" style="height: 190px"><img src="assets/gdecom/home/maior-cuidado.webp" alt="Cuidadora do Programa Maior Cuidado conversando com uma idosa" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <div style="padding: 24px; display: flex; flex-direction: column; flex: 1">
-          <span style="width: 34px; height: 5px; border-radius: 5px; background: #C2185B; margin-bottom: 14px"></span>
-          <h3 style="font-size: 20px; margin-bottom: 8px">Programa Maior Cuidado</h3>
-          <p style="margin: 0 0 16px; color: #4F5B6B; font-size: 15.5px; line-height: 1.6">Cuidadoras acompanham pessoas idosas em casa e apoiam suas famílias na rotina.</p>
-          <a href="artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html" style="margin-top: auto; font-weight: 700; text-decoration: none">Saiba mais<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> sobre Programa Maior Cuidado</span> →</a>
-        </div>
-      </article>
-      </div>
-      <div class="programa" data-publico="jovens" style="display: contents">
-      <article class="card" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="foto" style="height: 190px"><img src="assets/gdecom/home/qualificacao.webp" alt="Alunos em cursos de informática, beleza e cuidado" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <div style="padding: 24px; display: flex; flex-direction: column; flex: 1">
-          <span style="width: 34px; height: 5px; border-radius: 5px; background: #FFD21F; margin-bottom: 14px"></span>
-          <h3 style="font-size: 20px; margin-bottom: 8px">Qualificação Profissional</h3>
-          <p style="margin: 0 0 16px; color: #4F5B6B; font-size: 15.5px; line-height: 1.6">Cursos gratuitos para desenvolver habilidades, gerar renda e chegar ao mercado de trabalho.</p>
-          <a href="artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html" style="margin-top: auto; font-weight: 700; text-decoration: none">Saiba mais<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> sobre Qualificação Profissional</span> →</a>
-        </div>
-      </article>
+      <div style="padding: 28px 0 0">
+        <h3 style="font-size: 28px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px"><svg width="30" height="33"  aria-hidden="true" style="flex: none" viewBox="0 0 40 44"><use href="#est-b"></use></svg>Seja parceiro</h3>
+        <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.6; color: #3A465C">Empresas e escolas podem apoiar projetos, ceder espaço ou abrir vagas para os nossos jovens.</p>
+        <a href="mailto:{{s:email}}?subject=Parceria%20com%20o%20GDECOM" style="font-weight: 800">Quero ser parceiro →</a>
       </div>
     </div>
   </div>
 </section>
 
-<svg viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 70px; background: #ffffff"><path d="M0 0v40C240 0 480 70 720 48s480-48 720-8V0z" fill="#F4F6F9"></path></svg>
-<!-- Destaque creche -->
-<section id="creche" style="padding: 96px 0 104px">
-  <div class="wrap g2 rv" style="align-items: center">
-    <div>
-      <span style="display: inline-flex; align-items: center; gap: 10px; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #063B7A; margin-bottom: 14px"><span aria-hidden="true" style="width: 24px; height: 3px; border-radius: 2px; background: #FFD21F"></span>Educação infantil</span>
-      <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 14px">Creche Patatí-Patatá: uma infância vivida por inteiro</h2>
-      <p style="font-size: 17px; line-height: 1.7; color: #4F5B6B; margin: 0 0 28px">Aprender brincando, descobrir o mundo ao redor e conviver com o outro, com cuidado e estímulo em cada etapa.</p>
-      <aside style="background: #063B7A; color: #ffffff; border-radius: 18px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
-        <div>
-          <span style="display: block; font: 700 12.5px 'Nunito Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #FFD21F; margin-bottom: 4px">WhatsApp da creche</span>
-          <span style="font: 700 22px 'Roboto Slab', serif">(31) 99013-3982</span>
-        </div>
-        <a class="btn" href="https://wa.me/5531990133982" style="display: inline-block; background: #FFD21F; color: #063B7A; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 10px">Conversar pelo WhatsApp →</a>
-      </aside>
+<!-- Contato e transparência -->
+<section id="contato" style="background: #FFFDF7; border-top: 1px solid #E6DDC6; padding: 90px 0">
+  <div class="w cols" style="row-gap: 40px">
+    <div style="grid-column: 1 / span 6">
+      <h2 style="font-size: clamp(30px, 3.2vw, 44px); margin-bottom: 26px">Fale com a gente</h2>
+      <dl style="margin: 0; display: grid; grid-template-columns: 140px 1fr; row-gap: 16px; font-size: 17px">
+        <dt style="font-weight: 800">Endereço</dt><dd style="margin: 0"><a href="{{x:maps}}">{{s:endereco.logradouro}}, {{s:endereco.bairro}}, {{s:endereco.cidade}}/{{s:endereco.uf}}, CEP {{s:endereco.cep}}</a></dd>
+        <dt style="font-weight: 800">Telefone</dt><dd style="margin: 0"><a href="{{x:tel}}">{{s:telefone}}</a></dd>
+        <dt style="font-weight: 800">WhatsApp da creche</dt><dd style="margin: 0"><a href="https://wa.me/5531990133982?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20GDECOM.">(31) 99013-3982</a></dd>
+        <dt style="font-weight: 800">E-mail</dt><dd style="margin: 0"><a href="mailto:{{s:email}}">{{s:email}}</a></dd>
+        <dt style="font-weight: 800">Instagram</dt><dd style="margin: 0"><a href="{{s:instagram_url}}">{{s:instagram}}</a></dd>
+      </dl>
     </div>
-    <div style="position: relative; padding: 0 0 28px 28px">
-      <div aria-hidden="true" style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #FFD21F; left: 0; bottom: 0"></div>
-      <div class="foto" style="position: relative; height: 440px; border-radius: 28px; box-shadow: 0 24px 50px rgba(6,59,122,.18)"><img src="assets/gdecom/home/creche-pintura.webp" alt="Crianças da creche pintando juntas" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-      <svg class="gira" width="46" height="46" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: -14px; top: -16px"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z" fill="#063B7A"></path></svg>
-    </div>
-  </div>
-</section>
-
-<!-- Faixa de números -->
-<svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 60px; background: #ffffff"><path d="M0 60V28C360 0 720 60 1080 24 1260 8 1380 14 1440 20v40z" fill="#FFD21F"></path></svg>
-<section style="background: #FFD21F; padding: 48px 0 80px">
-  <div class="wrap">
-    <h2 class="rv" style="font-size: clamp(26px, 3vw, 36px); font-weight: 700; color: #063B7A; text-align: center">O que construímos juntos</h2>
-    <div class="g3 rv" style="margin-top: 48px; text-align: center">
-      <div><b class="cnt" style="display: block; font: 700 46px 'Roboto Slab', serif; color: #063B7A; font-variant-numeric: tabular-nums"><span class="estatico">45</span><span class="anim" aria-hidden="true" style="--alvo: 45"></span>+</b><span style="color: #063B7A; font-weight: 600">anos de história</span></div>
-      <div><b class="cnt" style="display: block; font: 700 46px 'Roboto Slab', serif; color: #063B7A; font-variant-numeric: tabular-nums"><span class="estatico">5</span><span class="anim" aria-hidden="true" style="--alvo: 5"></span></b><span style="color: #063B7A; font-weight: 600">programas sociais</span></div>
-      <div><b style="display: block; font: 700 46px 'Roboto Slab', serif; color: #063B7A">[Nº]</b><span style="color: #063B7A; font-weight: 600">pessoas atendidas por ano</span></div>
-    </div>
-  </div>
-</section>
-<svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 60px; background: #F4F6F9"><path d="M0 0v32C360 60 720 0 1080 36 1260 52 1380 46 1440 40V0z" fill="#FFD21F"></path></svg>
-
-<!-- Projetos -->
-<section id="projetos" style="background: #F4F6F9; padding: 96px 0">
-  <div class="wrap">
-    <div style="display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap">
-      <div>
-        <span style="display: inline-flex; align-items: center; gap: 10px; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #063B7A; margin-bottom: 14px"><span aria-hidden="true" style="width: 24px; height: 3px; border-radius: 2px; background: #FFD21F"></span>Projetos</span>
-        <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 700">Projetos que abrem caminhos</h2>
-      </div>
-    </div>
-    <div class="g2 rv" style="margin-top: 40px; gap: 22px">
-      <a class="card" href="servico-de-convivencia/volei/index.html" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 16px; overflow: hidden; text-decoration: none; color: #1E2A3A">
-        <div class="foto" style="height: 260px"><img src="assets/gdecom/home/volei-equipe.webp" alt="Time de vôlei do GDECOM reunido na quadra" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <div style="padding: 24px 26px 28px">
-          <span style="display: inline-block; background: #063B7A; color: #ffffff; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 20px; margin-bottom: 10px">Esporte e convivência</span>
-          <h3 style="font-size: 22px; margin-bottom: 8px">Vôlei</h3>
-          <p style="margin: 0; color: #4F5B6B; font-size: 15.5px; line-height: 1.6">Treinos que ensinam disciplina, trabalho em equipe e convivência.</p>
-        </div>
-      </a>
-      <a class="card" href="#projetos" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 16px; overflow: hidden; text-decoration: none; color: #1E2A3A">
-        <div class="foto" style="height: 260px"><img src="assets/gdecom/home/conecsons.webp" alt="Arte do projeto CONECSONS" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <div style="padding: 24px 26px 28px">
-          <span style="display: inline-block; background: #FFD21F; color: #063B7A; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 20px; margin-bottom: 10px">Juventude, cultura e música</span>
-          <h3 style="font-size: 22px; margin-bottom: 8px">CONECSONS-CRJ</h3>
-          <p style="margin: 0; color: #4F5B6B; font-size: 15.5px; line-height: 1.6">Formação musical e gravação para jovens artistas de Belo Horizonte.</p>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Últimas do GDECOM -->
-<section id="ultimas" style="padding: 96px 0">
-  <div class="wrap">
-    <div style="display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap">
-      <div>
-        <span style="display: inline-flex; align-items: center; gap: 10px; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #063B7A; margin-bottom: 14px"><span aria-hidden="true" style="width: 24px; height: 3px; border-radius: 2px; background: #FFD21F"></span>Últimas do GDECOM</span>
-        <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 700">Histórias do nosso dia a dia</h2>
-      </div>
-      <a href="#ultimas" style="color: #063B7A; text-decoration: none; font-weight: 700; padding: 11px 22px; border-radius: 10px; border: 2px solid #063B7A">Ver todos os artigos</a>
-    </div>
-    <div class="rv" style="margin-top: 40px">
-      <a class="card g2" href="artigos/arte-como-caminho-de-pertencimento-e-transformacao-social/index.html" style="gap: 0; align-items: stretch; background: #ffffff; border-radius: 16px; overflow: hidden; text-decoration: none; color: #1E2A3A; border: 1px solid #DCE3EC">
-        <div class="foto" style="min-height: 280px"><img src="assets/gdecom/home/artigo-arte.webp" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-        <div style="padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: 10px">
-          <span style="font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8A6D00">Arte e cultura</span>
-          <h3 style="font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25">Arte como caminho de pertencimento e transformação social</h3>
-          <p style="margin: 0; color: #4F5B6B; font-size: 15px; line-height: 1.55">Como as oficinas de arte aproximam crianças, jovens e famílias.</p>
-          <span style="padding-top: 12px; font-weight: 700; color: #063B7A">Ler artigo →</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Galeria -->
-<svg viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 70px; background: #ffffff"><path d="M0 70V30C240 70 480 0 720 22s480 48 720 8v40z" fill="#032049"></path></svg>
-<section id="galeria" style="background: #032049; padding: 40px 0 56px">
-  <div class="wrap">
-    <div style="text-align: center">
-      <span style="display: inline-flex; align-items: center; gap: 10px; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #FFD21F; margin-bottom: 14px"><span aria-hidden="true" style="width: 24px; height: 3px; border-radius: 2px; background: #FFD21F"></span>Galeria</span>
-      <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; color: #ffffff">A vida do GDECOM em movimento</h2>
-    </div>
-    <div class="galeria rv" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 190px; gap: 14px; margin-top: 44px">
-      <figure class="card galeria-item" style="margin: 0; grid-column: span 2; grid-row: span 1; border-radius: 14px; overflow: hidden; position: relative; background: #0B2545"><img src="assets/gdecom/home/galeria-bercario.webp" alt="Educadora brincando com bebês no berçário da creche" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></figure>
-      <figure class="card galeria-item" style="margin: 0; grid-column: span 1; grid-row: span 2; border-radius: 14px; overflow: hidden; position: relative; background: #0B2545"><img src="assets/gdecom/home/galeria-maio-laranja.webp" alt="Crianças e educadoras da creche na campanha Maio Laranja" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></figure>
-      <figure class="card galeria-item" style="margin: 0; grid-column: span 1; grid-row: span 2; border-radius: 14px; overflow: hidden; position: relative; background: #0B2545"><img src="assets/gdecom/home/galeria-educadora.webp" alt="Educadora do GDECOM sorrindo" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></figure>
-      <figure class="card galeria-item" style="margin: 0; grid-column: span 2; grid-row: span 1; border-radius: 14px; overflow: hidden; position: relative; background: #0B2545"><img src="assets/gdecom/home/galeria-percussao.webp" alt="Grupo de percussão do SCFV ensaiando no terraço" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></figure>
-      <figure class="card galeria-item" style="margin: 0; grid-column: span 2; grid-row: span 1; border-radius: 14px; overflow: hidden; position: relative; background: #0B2545"><img src="assets/gdecom/home/galeria-formatura.webp" alt="Formatura das crianças da creche" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></figure>
-      <figure class="card galeria-item" style="margin: 0; grid-column: span 2; grid-row: span 1; border-radius: 14px; overflow: hidden; position: relative; background: #0B2545"><img src="assets/gdecom/home/galeria-caminhada.webp" alt="Adolescentes do SCFV em caminhada pelo bairro" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></figure>
-      <figure class="card galeria-item" style="margin: 0; grid-column: span 2; grid-row: span 1; border-radius: 14px; overflow: hidden; position: relative; background: #0B2545"><img src="assets/gdecom/home/galeria-dinamica.webp" alt="Adolescentes em dinâmica de grupo" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></figure>
-      <figure class="card galeria-item" style="margin: 0; grid-column: span 2; grid-row: span 1; border-radius: 14px; overflow: hidden; position: relative; background: #0B2545"><img src="assets/gdecom/home/creche-horta.webp" alt="Crianças da creche cuidando da horta" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></figure>
-    </div>
-    <div style="text-align: center; margin-top: 36px">
-      <a class="btn" href="{{s:instagram_url}}" style="display: inline-block; background: #FFD21F; color: #063B7A; text-decoration: none; font: 700 16px 'Nunito Sans', sans-serif; padding: 14px 26px; border-radius: 40px">Ver mais no Instagram {{s:instagram}}</a>
-    </div>
-  </div>
-</section>
-
-<svg viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 70px; background: #ffffff"><path d="M0 0v40C240 0 480 70 720 48s480-48 720-8V0z" fill="#032049"></path></svg>
-<!-- Como ajudar -->
-<section id="ajudar" style="padding: 96px 0; background: #ffffff">
-  <div class="wrap">
-    <div class="rv" style="position: relative; border-radius: 24px; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; background: #032049">
-      <img src="assets/gdecom/home/como-ajudar-jovens.webp" alt="Jovens atendidos pelo GDECOM sorrindo com a cidade ao fundo" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%">
-      <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,32,73,.92) 0%, rgba(3,32,73,.72) 45%, rgba(3,32,73,0) 80%)"></div>
-      <div style="position: relative; padding: 44px; max-width: 560px">
-        <span style="display: inline-block; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #063B7A; background: #FFD21F; padding: 6px 12px; border-radius: 30px; margin-bottom: 16px">Como ajudar</span>
-        <h2 style="font-size: clamp(30px, 3.8vw, 46px); font-weight: 700; color: #ffffff; margin-bottom: 12px">Pequenas ações. Grandes mudanças.</h2>
-        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E3EBF7">O GDECOM foi construído pela comunidade, e continua sendo. Escolha o seu jeito de somar.</p>
-      </div>
-    </div>
-    <div class="g3 rv" style="margin-top: 28px">
-      <article class="card" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(6,59,122,.08)">
-        <span style="flex: none; width: 52px; height: 52px; border-radius: 14px; background: #EEF3FC; display: grid; place-items: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#063B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-7 8-7s8 3 8 7"></path></svg></span>
-        <h3 style="font-size: 22px; color: #0B2545">Seja voluntário</h3>
-        <p style="margin: 0; color: #4F5B6B; font-size: 16px; line-height: 1.6; flex: 1">Doe seu tempo e seu talento em oficinas, eventos, reforço escolar ou na rotina dos programas.</p>
-        <a class="btn" href="fale-com-a-gente/index.html" style="align-self: flex-start; background: #ffffff; color: #063B7A; border: 2px solid #063B7A; text-decoration: none; font: 700 16px 'Nunito Sans', sans-serif; padding: 12px 22px; border-radius: 40px">Quero ser voluntário</a>
-      </article>
-      <article class="card" style="background: #063B7A; border: 1px solid #063B7A; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(6,59,122,.08)">
-        <span style="flex: none; width: 52px; height: 52px; border-radius: 14px; background: #EEF3FC; display: grid; place-items: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#063B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"></path></svg></span>
-        <h3 style="font-size: 22px; color: #ffffff">Faça uma doação</h3>
-        <p style="margin: 0; color: #D5E0F0; font-size: 16px; line-height: 1.6; flex: 1">Sua doação vira material pedagógico, alimentação e oportunidades para quem participa dos nossos programas. [DADOS PARA DOAÇÃO]</p>
-        <a class="btn" href="fale-com-a-gente/index.html" style="align-self: flex-start; background: #FFD21F; color: #063B7A; text-decoration: none; font: 700 16px 'Nunito Sans', sans-serif; padding: 12px 22px; border-radius: 40px">Quero doar</a>
-      </article>
-      <article class="card" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(6,59,122,.08)">
-        <span style="flex: none; width: 52px; height: 52px; border-radius: 14px; background: #EEF3FC; display: grid; place-items: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#063B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"></path></svg></span>
-        <h3 style="font-size: 22px; color: #0B2545">Seja parceiro</h3>
-        <p style="margin: 0; color: #4F5B6B; font-size: 16px; line-height: 1.6; flex: 1">Empresas, escolas e organizações podem apoiar projetos, ceder espaço ou abrir vagas para nossos jovens.</p>
-        <a class="btn" href="fale-com-a-gente/index.html" style="align-self: flex-start; background: #ffffff; color: #063B7A; border: 2px solid #063B7A; text-decoration: none; font: 700 16px 'Nunito Sans', sans-serif; padding: 12px 22px; border-radius: 40px">Quero ser parceiro</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- Transparência -->
-<section id="transparencia" style="padding: 24px 0 96px; background: #ffffff">
-  <div class="wrap">
-    <div style="text-align: center">
-      <span style="display: inline-flex; align-items: center; gap: 10px; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #063B7A; margin-bottom: 14px"><span aria-hidden="true" style="width: 24px; height: 3px; border-radius: 2px; background: #FFD21F"></span>Transparência</span>
-      <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 700">Contas e documentos à vista</h2>
-    </div>
-    <ul class="rv" style="list-style: none; padding: 0; margin: 32px auto 0; max-width: 720px; border-top: 1px solid #DCE3EC">
-      <li style="border-bottom: 1px solid #DCE3EC"><a href="transparencia/index.html#documentos-institucionais" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 4px; text-decoration: none; color: #0B2545"><span><b style="font: 700 18px 'Roboto Slab', serif">Documentos institucionais</b><small style="display: block; color: #4F5B6B; font-size: 14px; margin-top: 2px">Estatuto e certidões</small></span><span aria-hidden="true" style="font-size: 22px; color: #063B7A">→</span></a></li>
-      <li style="border-bottom: 1px solid #DCE3EC"><a href="transparencia/index.html#relatorios" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 4px; text-decoration: none; color: #0B2545"><span><b style="font: 700 18px 'Roboto Slab', serif">Relatórios de atividades</b><small style="display: block; color: #4F5B6B; font-size: 14px; margin-top: 2px">O que foi feito a cada ano</small></span><span aria-hidden="true" style="font-size: 22px; color: #063B7A">→</span></a></li>
-      <li style="border-bottom: 1px solid #DCE3EC"><a href="transparencia/index.html#prestacao-de-contas" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 4px; text-decoration: none; color: #0B2545"><span><b style="font: 700 18px 'Roboto Slab', serif">Prestação de contas</b><small style="display: block; color: #4F5B6B; font-size: 14px; margin-top: 2px">Balanços e demonstrativos</small></span><span aria-hidden="true" style="font-size: 22px; color: #063B7A">→</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<svg viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 70px; background: #ffffff"><path d="M0 70V30C240 70 480 0 720 22s480 48 720 8v40z" fill="#EEF3FC"></path></svg>
-<!-- Contato -->
-<section id="contato" style="background: #EEF3FC; padding: 56px 0 96px">
-  <div class="wrap g2 rv">
-    <div>
-      <span style="display: inline-flex; align-items: center; gap: 10px; font: 700 13px 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #063B7A; margin-bottom: 14px"><span aria-hidden="true" style="width: 24px; height: 3px; border-radius: 2px; background: #FFD21F"></span>Contato</span>
-      <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 20px">Encontre o GDECOM</h2>
-      <ul style="list-style: none; padding: 0; margin: 0; font-size: 16px">
-        <li style="padding: 14px 0; border-bottom: 1px solid #CFDAEA"><b style="display: block; font-family: 'Roboto Slab', serif">Endereço</b><a href="{{x:maps}}" style="color: #4F5B6B">{{s:endereco.logradouro}} · {{s:endereco.bairro}} · {{s:endereco.cidade}}/{{s:endereco.uf}} · CEP {{s:endereco.cep}}</a></li>
-        <li style="padding: 14px 0; border-bottom: 1px solid #CFDAEA"><b style="display: block; font-family: 'Roboto Slab', serif">Telefone</b><a href="{{x:tel}}" style="color: #4F5B6B">{{s:telefone}}</a></li>
-        <li style="padding: 14px 0; border-bottom: 1px solid #CFDAEA"><b style="display: block; font-family: 'Roboto Slab', serif">E-mail</b><a href="mailto:{{s:email}}" style="color: #4F5B6B">{{s:email}}</a></li>
-        <li style="padding: 14px 0"><b style="display: block; font-family: 'Roboto Slab', serif">Instagram</b><a href="{{s:instagram_url}}" style="color: #4F5B6B">{{s:instagram}}</a></li>
+    <div style="grid-column: 8 / span 5">
+      <h2 id="transparencia" style="font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 18px">Transparência</h2>
+      <ul style="list-style: none; margin: 0; padding: 0; font-size: 17px">
+        <li style="border-top: 1px solid #E0D6BE; padding: 14px 0"><a href="transparencia/index.html#documentos-institucionais" style="font-weight: 700">Estatuto e documentos institucionais →</a></li>
+        <li style="border-top: 1px solid #E0D6BE; padding: 14px 0"><a href="transparencia/index.html#relatorios" style="font-weight: 700">Relatórios de atividades →</a></li>
+        <li style="border-top: 1px solid #E0D6BE; border-bottom: 1px solid #E0D6BE; padding: 14px 0"><a href="transparencia/index.html#prestacao-de-contas" style="font-weight: 700">Prestação de contas →</a></li>
       </ul>
-    </div>
-    <div style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px; align-self: start">
-      <h3 style="font-size: 22px">Fale direto com a gente</h3>
-      <p style="margin: 0 0 6px; color: #4F5B6B; font-size: 16px; line-height: 1.6">Escolha o jeito mais fácil para você: mande um e-mail ou ligue para a nossa equipe.</p>
-      <a class="btn acao" href="mailto:{{s:email}}" style="background: #063B7A; color: #ffffff">
-        <span class="acao-icone" style="background: #FFD21F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#063B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
-        <span><b>Enviar e-mail</b><small style="color: #D5E0F0">{{s:email}}</small></span>
-      </a>
-      <a class="btn acao" href="{{x:tel}}" style="background: #FFD21F; color: #063B7A">
-        <span class="acao-icone" style="background: #ffffff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#063B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></span>
-        <span><b>Ligar</b><small>{{s:telefone}}</small></span>
-      </a>
     </div>
   </div>
 </section>
 
 </main>
-<svg viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 70px; background: #EEF3FC"><path d="M0 70V30C240 70 480 0 720 22s480 48 720 8v40z" fill="#032049"></path></svg>
 <!-- Rodapé -->
-<footer style="background: #032049; color: #C3D1E6; padding: 40px 0 0; font-size: 15px">
-  <div class="wrap">
-    <div class="g4" style="gap: 36px">
+<footer style="background: #032049; color: #C9D6EA; padding: 60px 0 26px; font-size: 15px">
+  <div class="w">
+    <div class="rod" style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px">
       <div>
-        <b style="display: block; font: 700 24px 'Roboto Slab', serif; color: #ffffff; margin-bottom: 12px">GDECOM</b>
-        <p style="margin: 0; line-height: 1.6">Organização da Sociedade Civil sem fins lucrativos. Belo Horizonte, desde 1980.</p>
+        <a href="#topo" style="display: inline-block; background: #FFFDF7; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px"><img width="441" height="253" src="assets/gdecom/home/logo-gdecom.png" alt="GDECOM — Grupo de Desenvolvimento Comunitário" loading="lazy" style="display: block; height: 72px; width: auto"></a>
+        <p style="margin: 0; line-height: 1.6">Grupo de Desenvolvimento Comunitário. Organização da Sociedade Civil sem fins lucrativos, em Belo Horizonte desde 1980.</p>
       </div>
-      <div>
-        <h4 style="color: #ffffff; font-size: 16px; margin-bottom: 14px">Institucional</h4>
-        <p style="margin: 0; line-height: 2"><a href="#quem-somos" style="color: #C3D1E6">Quem somos</a><br><a href="historia/index.html" style="color: #C3D1E6">Nossa história</a><br><a href="transparencia/index.html" style="color: #C3D1E6">Transparência</a><br><a class="footer-privacidade" href="politica-de-privacidade/index.html">Política de Privacidade</a></p>
-      </div>
-      <div>
-        <h4 style="color: #ffffff; font-size: 16px; margin-bottom: 14px">Programas</h4>
-        <p style="margin: 0; line-height: 2"><a href="programas/creche-educacao-infantil/index.html" style="color: #C3D1E6">Creche Patatí-Patatá</a><br><a href="artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html" style="color: #C3D1E6">Atendimento Educacional</a><br><a href="artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html" style="color: #C3D1E6">SCFV adolescentes</a><br><a href="artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html" style="color: #C3D1E6">Maior Cuidado</a><br><a href="artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html" style="color: #C3D1E6">Qualificação Profissional</a></p>
-      </div>
-      <div>
-        <h4 style="color: #ffffff; font-size: 16px; margin-bottom: 14px">Contato</h4>
-        <p style="margin: 0; line-height: 1.8">{{s:endereco.logradouro}} · {{s:endereco.bairro}}<br>{{s:endereco.cidade}}/{{s:endereco.uf}}<br><a href="{{x:tel}}" style="color: #FFD21F">{{s:telefone}}</a></p>
-      </div>
+      <div><p style="margin: 0 0 12px; font-weight: 800; color: #FFFDF7">Programas</p><p style="margin: 0; line-height: 2"><a href="programas/creche-educacao-infantil/index.html" style="color: #C9D6EA">Creche Patatí-Patatá</a><br><a href="artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html" style="color: #C9D6EA">Atendimento Educacional</a><br><a href="artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html" style="color: #C9D6EA">SCFV adolescentes</a><br><a href="artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html" style="color: #C9D6EA">Maior Cuidado</a><br><a href="artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html" style="color: #C9D6EA">Qualificação Profissional</a></p></div>
+      <div><p style="margin: 0 0 12px; font-weight: 800; color: #FFFDF7">Institucional</p><p style="margin: 0; line-height: 2"><a href="#historia" style="color: #C9D6EA">Nossa história</a><br><a href="transparencia/index.html" style="color: #C9D6EA">Transparência</a><br><a class="footer-privacidade" href="politica-de-privacidade/index.html">Política de Privacidade</a></p></div>
+      <div><p style="margin: 0 0 12px; font-weight: 800; color: #FFFDF7">Participe</p><p style="margin: 0; line-height: 2"><a href="#apoiar" style="color: #C9D6EA">Doe</a><br><a href="#apoiar" style="color: #C9D6EA">Seja voluntário</a><br><a href="#apoiar" style="color: #C9D6EA">Seja parceiro</a></p></div>
     </div>
-    <div style="margin-top: 48px; border-top: 1px solid rgba(255,255,255,.14); padding: 20px 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13.5px">
+    <div style="margin-top: 44px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13.5px">
       <span>© 2026 GDECOM · CNPJ {{s:cnpj}}</span>
-      <a href="#topo" style="color: #C3D1E6">Voltar ao topo ↑</a>
+      <a href="#topo" style="color: #C9D6EA; margin-right: 84px">Voltar ao topo ↑</a>
     </div>
   </div>
 </footer>
 
+<a href="#topo" aria-label="Voltar ao topo" class="topo-bt" style="position: fixed; right: 22px; bottom: 22px; z-index: 25; width: 62px; height: 62px; display: grid; place-items: center; text-decoration: none"><svg class="flutua" width="62" height="68"  aria-hidden="true" style="" viewBox="0 0 40 44"><use href="#est-a"></use></svg></a>
+
+<!-- Barra fixa no celular -->
+<nav class="barra-cel" aria-label="Atalhos" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFDF7; border-top: 1px solid #E6DDC6; box-shadow: 0 -6px 20px rgba(3,32,73,.08)">
+  <a href="#programas" style="padding: 16px 6px; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; color: #032049">Participar</a>
+  <a href="#apoiar" style="padding: 16px 6px; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; color: #032049; background: #FFD21F">Apoiar</a>
+  <a href="https://wa.me/5531990133982?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20GDECOM." style="padding: 16px 6px; text-align: center; text-decoration: none; font-weight: 800; font-size: min(15px, 3.3vw); color: #032049">WhatsApp creche</a>
+</nav>
+
 </div>
 <script>
 (function () {
-  var abas = document.querySelectorAll('.aba-filtro');
-  var programas = document.querySelectorAll('.programa');
-  function filtrar(publico) {
-    abas.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filtro === publico ? 'true' : 'false'); });
-    programas.forEach(function (p) { p.hidden = !(publico === 'todos' || p.dataset.publico === publico); });
+  // Menu do celular
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu-cel');
+  function abre(v) { btn.setAttribute('aria-expanded', v ? 'true' : 'false'); menu.classList.toggle('aberto', v); }
+  if (btn && menu) {
+    btn.addEventListener('click', function () { abre(btn.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) abre(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { abre(false); btn.focus(); } });
+    // Toque ou clique fora do menu também fecha
+    document.addEventListener('click', function (e) { if (btn.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !btn.contains(e.target)) abre(false); });
   }
-  abas.forEach(function (b) { b.addEventListener('click', function () { filtrar(b.dataset.filtro); }); });
-  document.querySelectorAll('[data-ir-filtro]').forEach(function (a) {
-    a.addEventListener('click', function () { filtrar(a.dataset.irFiltro); });
-  });
-})();
-// Menu do celular e submenu Programas: abre e fecha pelo botão, fecha com Esc, com clique fora e ao escolher um link
-(function () {
-  var pares = [];
-  document.querySelectorAll('.menu-btn, .sub-btn').forEach(function (botao) {
-    var alvo = document.getElementById(botao.getAttribute('aria-controls'));
-    if (alvo) pares.push([botao, alvo]);
-  });
-  function definir(par, aberto) { par[0].setAttribute('aria-expanded', aberto ? 'true' : 'false'); par[1].classList.toggle('aberto', aberto); }
-  function aberto(par) { return par[0].getAttribute('aria-expanded') === 'true'; }
-  pares.forEach(function (par) {
-    par[0].addEventListener('click', function () { definir(par, !aberto(par)); });
-    par[1].addEventListener('click', function (e) { if (e.target.closest('a')) pares.forEach(function (p) { definir(p, false); }); });
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    for (var i = pares.length - 1; i >= 0; i--) {
-      if (aberto(pares[i])) { definir(pares[i], false); pares[i][0].focus(); return; }
+  var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Mosaico de programas: um destaque por vez
+  var mos = document.getElementById('mosaico');
+  var tiles = mos ? Array.prototype.slice.call(mos.querySelectorAll('.tl')) : [];
+  var abas = Array.prototype.slice.call(document.querySelectorAll('.aba'));
+  var pausa = document.querySelector('.pausa');
+  var atual = 0, timer = null, pausado = calmo;
+  function mostra(i) {
+    atual = (i + tiles.length) % tiles.length;
+    var ordem = [];
+    for (var k = 0; k < tiles.length; k++) ordem.push((atual + k) % tiles.length);
+    ordem.forEach(function (idx, pos) {
+      var t = tiles[idx];
+      t.classList.toggle('grande', pos === 0);
+      t.classList.toggle('largo', pos >= tiles.length - 2);
+      mos.appendChild(t);
+    });
+    abas.forEach(function (a) { a.setAttribute('aria-pressed', Number(a.dataset.i) === atual ? 'true' : 'false'); });
+  }
+  function liga() { clearInterval(timer); if (!pausado) timer = setInterval(function () { mostra(atual + 1); }, 6000); }
+  if (tiles.length) {
+    mostra(0); liga();
+    abas.forEach(function (a) { a.addEventListener('click', function () { mostra(Number(a.dataset.i)); liga(); }); });
+    if (pausa) {
+      if (pausado) { pausa.setAttribute('aria-pressed', 'true'); pausa.textContent = '▶ Retomar destaques'; }
+      pausa.addEventListener('click', function () {
+        pausado = !pausado;
+        pausa.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+        pausa.textContent = pausado ? '▶ Retomar destaques' : 'Ⅱ Pausar destaques';
+        liga();
+      });
     }
-  });
-  document.addEventListener('click', function (e) {
-    pares.forEach(function (par) { if (aberto(par) && !par[0].contains(e.target) && !par[1].contains(e.target)) definir(par, false); });
-  });
+  }
+  // Números contando quando aparecem na tela
+  var nums = document.querySelectorAll('.conta');
+  if (!calmo && nums.length && 'IntersectionObserver' in window) {
+    nums.forEach(function (n) { n.textContent = '0'; });
+    var obs = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      obs.disconnect();
+      var t0 = Date.now();
+      var iv = setInterval(function () {
+        var f = Math.min(1, (Date.now() - t0) / 1800), e = 1 - Math.pow(1 - f, 3);
+        nums.forEach(function (n) { n.textContent = Math.round(Number(n.dataset.alvo) * e); });
+        if (f >= 1) clearInterval(iv);
+      }, 50);
+    }, { threshold: 0.3 });
+    obs.observe(nums[0]);
+  }
 })();
 </script>
 </body>

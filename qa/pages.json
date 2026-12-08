@@ -10,9 +10,9 @@
       "h1": 1,
       "type": "home",
       "robots": null,
-      "lightbox": "home-carousel",
+      "lightbox": "none",
       "gallery": false,
-      "interactions": ["programas-submenu", "mobile-menu", "home-carousel-lightbox", "contact-card-links", "google-maps-link"]
+      "interactions": ["mobile-menu", "programas-abas", "pausar-destaques", "contadores", "ancoras-antigas", "google-maps-link"]
     },
     {
       "id": "historia",

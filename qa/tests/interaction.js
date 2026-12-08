@@ -1,6 +1,7 @@
 // Keyboard / pointer interaction checks over HTTP (port of the approved manual QA, 220/220 on 2026-10-01):
-// desktop navigation + Programas submenu, mobile menu, Home carousel lightbox, inline lightboxes,
-// focus restoration, scroll preservation, footer Privacy Policy link, 404 and Privacy Policy specifics.
+// desktop navigation + Programas submenu, mobile menu, inline lightboxes, focus restoration, scroll preservation,
+// footer Privacy Policy link, 404 and Privacy Policy specifics. The new Home (type "home") has its own checks:
+// mobile menu, program tabs, "Pausar destaques", counters and the old #quemsomos / #servicos anchors.
 'use strict';
 const { MANIFEST, wait, isExpectedConsole } = require('../lib/common');
 
@@ -182,6 +183,135 @@ async function mobile(R, browser, origin, entry) {
 	await ctx.close();
 }
 
+// ---- New Home (light style, "v5"): no Programas submenu and no carousel lightbox. It has a mobile menu
+// (.menu-btn / #menu-cel), 7 program tabs (.aba) driving the mosaic highlight (.tl.grande), a "Pausar destaques"
+// button (.pausa), counters (.conta[data-alvo]) and extra anchors kept for old links (#quemsomos, #servicos).
+const highlight = (pg) => pg.evaluate(() => { const g = document.querySelector('#mosaico .tl.grande'); return g ? g.dataset.i : null; });
+
+async function homeDesktop(R, browser, origin, entry) {
+	const k = entry.id;
+	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+	const pg = await ctx.newPage(); const errs = [];
+	pg.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !isExpectedConsole(m.text(), entry)) errs.push(m.text().slice(0, 140)); });
+	pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message.slice(0, 140)));
+	await pg.goto(origin + entry.url); await wait(700); await pg.mouse.move(5, 890);
+
+	// Header keyboard order: skip link first, then every header stop shows the yellow focus ring
+	const seq = [];
+	for (let i = 0; i < 9; i++) {
+		await pg.keyboard.press('Tab'); await wait(200);
+		seq.push(await pg.evaluate(() => {
+			const a = document.activeElement; const c = getComputedStyle(a);
+			return { t: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 18), inHeader: !!a.closest('header') || a.classList.contains('pular') || /Pular/.test(a.textContent), ring: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 };
+		}));
+	}
+	R.check(`[${k}] skip link is the first Tab stop`, /Pular/.test(seq[0].t), seq[0].t);
+	const head = seq.filter((s) => s.inHeader);
+	R.check(`[${k}] header links reachable by Tab (Programas … Quero apoiar)`, ['Programas', 'Nossa história', 'Contato', 'Quero apoiar'].every((t) => head.some((s) => s.t.startsWith(t))), seq.map((s) => s.t));
+	R.check(`[${k}] visible focus ring on every header stop`, head.every((s) => s.ring), head.filter((s) => !s.ring).map((s) => s.t));
+
+	// Program tabs: 7 tabs, each one (click and keyboard) highlights its own program, only one pressed
+	const tabs = pg.locator('.aba'); const n = await tabs.count();
+	R.check(`[${k}] programs: 7 tabs and 7 tiles`, n === 7 && (await pg.locator('#mosaico .tl').count()) === 7, { tabs: n });
+	const bad = [];
+	for (let i = 0; i < n; i++) {
+		const tab = tabs.nth(i); const want = await tab.getAttribute('data-i');
+		if (i % 2) { await tab.focus(); await pg.keyboard.press('Enter'); } else await tab.click();
+		await wait(120);
+		const pressed = await pg.evaluate(() => [...document.querySelectorAll('.aba')].filter((a) => a.getAttribute('aria-pressed') === 'true').map((a) => a.dataset.i));
+		const h = await highlight(pg);
+		if (h !== want || pressed.length !== 1 || pressed[0] !== want) bad.push({ tab: i, want, h, pressed });
+	}
+	R.check(`[${k}] programs: each tab (click / Enter) highlights its program`, bad.length === 0, bad);
+
+	// Automatic rotation and the "Pausar destaques" button
+	await tabs.first().click(); await wait(100);
+	const h0 = await highlight(pg); await wait(6500);
+	R.check(`[${k}] programs: highlight rotates by itself`, (await highlight(pg)) !== h0);
+	const pausa = pg.locator('.pausa');
+	await pausa.click(); await wait(100);
+	R.check(`[${k}] pause button: pressed state and "Retomar" label`, (await pausa.getAttribute('aria-pressed')) === 'true' && /Retomar/.test(await pausa.innerText()), await pausa.innerText());
+	const h1 = await highlight(pg); await wait(6500);
+	R.check(`[${k}] pause button: rotation stops while paused`, (await highlight(pg)) === h1);
+	await pausa.click(); await wait(100);
+	R.check(`[${k}] pause button: resumes ("Pausar" label)`, (await pausa.getAttribute('aria-pressed')) === 'false' && /Pausar/.test(await pausa.innerText()), await pausa.innerText());
+
+	// Counters in "Nascemos na comunidade": start at 0, count up to their targets when scrolled into view
+	await pg.goto(origin + entry.url); await wait(500);
+	const c0 = await pg.evaluate(() => [...document.querySelectorAll('.conta')].map((c) => c.textContent));
+	R.check(`[${k}] counters start at 0 before they are seen`, c0.length > 0 && c0.every((t) => t === '0'), c0);
+	await pg.evaluate(() => document.querySelector('.conta').scrollIntoView({ block: 'center' })); await wait(2600);
+	const c1 = await pg.evaluate(() => [...document.querySelectorAll('.conta')].map((c) => [c.textContent, c.dataset.alvo]));
+	R.check(`[${k}] counters reach their targets`, c1.every(([t, a]) => t === a), c1);
+
+	// Old links from the other pages still land on the right sections
+	for (const [oldId, newId] of [['quemsomos', 'historia'], ['servicos', 'programas']]) {
+		await pg.goto(origin + entry.url + '#' + newId); await wait(500); const yNew = await pg.evaluate(() => Math.round(scrollY));
+		await pg.goto('about:blank'); await pg.goto(origin + entry.url + '#' + oldId); await wait(500);
+		const yOld = await pg.evaluate(() => Math.round(scrollY));
+		R.check(`[${k}] old anchor #${oldId} scrolls to #${newId}`, yOld > 0 && Math.abs(yOld - yNew) <= 2, { yOld, yNew });
+	}
+
+	// Footer Privacy Policy link: same look as the other footer links, yellow focus ring, opens the policy
+	await pg.goto(origin + entry.url); await wait(600);
+	const fl = pg.locator('a.footer-privacidade');
+	R.check(`[${k}] footer Privacy Policy link present`, (await fl.count()) === 1);
+	if (await fl.count()) {
+		await fl.focus(); await wait(200);
+		const st = await fl.evaluate((a) => {
+			const c = getComputedStyle(a); const sib = [...a.closest('footer').querySelectorAll('a')].find((x) => x !== a && /Transparência/.test(x.textContent));
+			return { fv: a.matches(':focus-visible'), outline: c.outlineStyle + ' ' + c.outlineColor, color: c.color, sibling: sib && getComputedStyle(sib).color };
+		});
+		R.check(`[${k}] footer link keeps the footer look and shows the yellow focus ring`, st.color === st.sibling && /solid rgb\(255, 210, 31\)/.test(st.outline), st);
+		await Promise.all([pg.waitForURL(/\/politica-de-privacidade\//, { timeout: 10000 }).catch(() => {}), fl.click()]); await wait(400);
+		R.check(`[${k}] footer link opens the Privacy Policy`, (await pg.title()) === PRIVACY_TITLE, await pg.title());
+	}
+
+	R.check(`[${k}] no console errors/warnings during desktop interactions`, errs.length === 0, errs);
+	await ctx.close();
+}
+
+async function homeMobile(R, browser, origin, entry) {
+	const k = entry.id + '@390';
+	const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+	const pg = await ctx.newPage(); const errs = [];
+	pg.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !isExpectedConsole(m.text(), entry)) errs.push(m.text().slice(0, 140)); });
+	pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message.slice(0, 140)));
+	await pg.goto(origin + entry.url); await wait(700);
+	const tg = pg.locator('.menu-btn');
+	const ae = () => tg.getAttribute('aria-expanded');
+	const menuH = () => pg.evaluate(() => Math.round(document.getElementById('menu-cel').getBoundingClientRect().height));
+	R.check(`[${k}] mobile menu: toggle visible, menu closed at start`, (await tg.isVisible()) && (await ae()) === 'false' && (await menuH()) === 0);
+	await tg.focus(); await pg.keyboard.press('Enter'); await wait(300);
+	R.check(`[${k}] mobile menu: Enter opens (aria-expanded, height)`, (await ae()) === 'true' && (await menuH()) > 100, await menuH());
+	await pg.keyboard.press('Enter'); await wait(300);
+	R.check(`[${k}] mobile menu: Enter closes (no double fire)`, (await ae()) === 'false' && (await menuH()) === 0);
+	await pg.keyboard.press(' '); await wait(300);
+	R.check(`[${k}] mobile menu: Space opens`, (await ae()) === 'true');
+	await pg.keyboard.press('Escape'); await wait(300);
+	R.check(`[${k}] mobile menu: Escape closes and returns focus to the toggle`, (await ae()) === 'false' && (await pg.evaluate(() => document.activeElement.classList.contains('menu-btn'))));
+	await tg.tap(); await wait(300);
+	R.check(`[${k}] mobile menu: tap opens`, (await ae()) === 'true');
+	const pt = await pg.evaluate(() => { const m = document.getElementById('menu-cel').getBoundingClientRect(); return { x: Math.round(innerWidth / 2), y: Math.round(Math.min(innerHeight - 120, m.bottom + 80)) }; });
+	await pg.touchscreen.tap(pt.x, pt.y); await wait(300);
+	R.check(`[${k}] mobile menu: tap outside closes`, (await ae()) === 'false', pt);
+	await tg.focus(); await pg.keyboard.press('Enter'); await wait(300);
+	await pg.keyboard.press('Tab'); await wait(200);
+	R.check(`[${k}] mobile menu: Tab from the toggle moves into the open menu`, await pg.evaluate(() => !!document.activeElement.closest('#menu-cel') && document.activeElement.tagName === 'A'));
+	await pg.keyboard.press('Enter'); await wait(600);
+	R.check(`[${k}] mobile menu: choosing an item closes the menu and goes to it`, (await ae()) === 'false' && /#programas$/.test(pg.url()), pg.url());
+
+	// Fixed bottom bar: 3 shortcuts, each on one line
+	const bar = await pg.evaluate(() => [...document.querySelectorAll('.barra-cel a')].map((a) => { const r = document.createRange(); r.selectNodeContents(a); return [a.textContent.trim(), r.getClientRects().length]; }));
+	R.check(`[${k}] bottom bar: 3 shortcuts, each on one line`, bar.length === 3 && bar.every(([, lines]) => lines === 1), bar);
+	// Program tabs on the phone
+	const tabs = pg.locator('.aba'); const bad = [];
+	for (let i = 0; i < await tabs.count(); i++) { await tabs.nth(i).tap(); await wait(120); if ((await highlight(pg)) !== (await tabs.nth(i).getAttribute('data-i'))) bad.push(i); }
+	R.check(`[${k}] programs: tapping each tab highlights its program`, bad.length === 0, bad);
+	R.check(`[${k}] no console errors/warnings during mobile interactions`, errs.length === 0, errs);
+	await ctx.close();
+}
+
 async function specials(R, browser, origin) {
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 	const pg = await ctx.newPage();
@@ -204,7 +334,10 @@ async function specials(R, browser, origin) {
 }
 
 async function run(R, { browser, origin }) {
-	for (const entry of MANIFEST) { await desktop(R, browser, origin, entry); await mobile(R, browser, origin, entry); }
+	for (const entry of MANIFEST) {
+		if (entry.type === 'home') { await homeDesktop(R, browser, origin, entry); await homeMobile(R, browser, origin, entry); }
+		else { await desktop(R, browser, origin, entry); await mobile(R, browser, origin, entry); }
+	}
 	await specials(R, browser, origin);
 }
 
