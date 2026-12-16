@@ -184,6 +184,19 @@ async function mobile(R, browser, origin, entry) {
 // ---- New Home (light style, "v5"): no Programas submenu and no carousel lightbox. It has a mobile menu
 // (.menu-btn / #menu-cel), 7 program tabs (.aba) driving the mosaic highlight (.tl.grande), a "Pausar destaques"
 // button (.pausa), counters (.conta[data-alvo]) and extra anchors kept for old links (#quemsomos, #servicos).
+// The mosaic grid has no holes: the tiles' areas add up to the grid's area (checked for every highlight).
+const mosaicHoles = (pg) => pg.evaluate(() => {
+	const m = document.getElementById('mosaico'); const R = m.getBoundingClientRect(); const gap = parseFloat(getComputedStyle(m).rowGap) || 0;
+	const tiles = [...m.querySelectorAll('.tl')].map((t) => t.getBoundingClientRect());
+	// grow every tile by half a gap on each side, so tiles + gaps tile the grid exactly
+	const area = tiles.reduce((a, t) => a + (t.width + gap) * (t.height + gap), 0);
+	return Math.abs(area - (R.width + gap) * (R.height + gap)) > 4 * (R.width + R.height);
+});
+async function mosaicChecks(R, pg, k) {
+	const n = await pg.locator('.aba').count(); const holes = [];
+	for (let i = 0; i < n; i++) { await pg.locator('.aba').nth(i).evaluate((b) => b.click()); await wait(80); if (await mosaicHoles(pg)) holes.push(i); }
+	R.check(`[${k}] programs: the mosaic grid closes without holes for every highlight`, holes.length === 0, holes);
+}
 const highlight = (pg) => pg.evaluate(() => { const g = document.querySelector('#mosaico .tl.grande'); return g ? g.dataset.i : null; });
 
 async function homeDesktop(R, browser, origin, entry) {
@@ -195,7 +208,11 @@ async function homeDesktop(R, browser, origin, entry) {
 
 	// Program tabs: 7 tabs, each one (click and keyboard) highlights its own program, only one pressed
 	const tabs = pg.locator('.aba'); const n = await tabs.count();
-	R.check(`[${k}] programs: 7 tabs and 7 tiles`, n === 7 && (await pg.locator('#mosaico .tl').count()) === 7, { tabs: n });
+	R.check(`[${k}] programs: 8 tabs and 8 tiles`, n === 8 && (await pg.locator('#mosaico .tl').count()) === 8, { tabs: n });
+	// Casa dos Anjos (no photo): links to its Instagram in a new tab, safely, and says so
+	const casa = await pg.evaluate(() => { const a = [...document.querySelectorAll('#mosaico .tl')].find((t) => /Casa dos Anjos/.test(t.textContent)); return a && { href: a.href, target: a.target, rel: a.rel, aria: a.getAttribute('aria-label'), img: a.querySelectorAll('img').length, tab: [...document.querySelectorAll('.aba')].find((b) => b.textContent === 'Casa dos Anjos')?.dataset.i, i: a.dataset.i }; });
+	R.check(`[${k}] Casa dos Anjos card: Instagram in a new tab (noopener), no photo, tab in the same position`, !!casa && casa.href === 'https://www.instagram.com/casa.dos.anjos.gdecom/' && casa.target === '_blank' && /noopener/.test(casa.rel) && /Instagram/.test(casa.aria) && casa.img === 0 && casa.tab === casa.i, casa);
+	await mosaicChecks(R, pg, k);
 	const bad = [];
 	for (let i = 0; i < n; i++) {
 		const tab = tabs.nth(i); const want = await tab.getAttribute('data-i');
@@ -251,6 +268,7 @@ async function homeMobile(R, browser, origin, entry) {
 	const tabs = pg.locator('.aba'); const bad = [];
 	for (let i = 0; i < await tabs.count(); i++) { await tabs.nth(i).tap(); await wait(120); if ((await highlight(pg)) !== (await tabs.nth(i).getAttribute('data-i'))) bad.push(i); }
 	R.check(`[${k}] programs: tapping each tab highlights its program`, bad.length === 0, bad);
+	await mosaicChecks(R, pg, k);
 	R.check(`[${k}] no console errors/warnings during mobile interactions`, errs.length === 0, errs);
 	await ctx.close();
 }
