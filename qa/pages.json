@@ -158,6 +158,19 @@
       "interactions": ["mobile-menu", "barra-celular", "inline-lightbox", "instagram-cta"]
     },
     {
+      "id": "casa-dos-anjos",
+      "name": "Casa dos Anjos",
+      "file": "artigos/casa-dos-anjos-acolhimento-cuidado-e-afeto-para-adolescentes/index.html",
+      "url": "/artigos/casa-dos-anjos-acolhimento-cuidado-e-afeto-para-adolescentes/",
+      "http": 200,
+      "h1": 1,
+      "type": "program",
+      "robots": null,
+      "lightbox": "inline",
+      "gallery": false,
+      "interactions": ["mobile-menu", "barra-celular", "inline-lightbox"]
+    },
+    {
       "id": "transparencia",
       "name": "Transparência",
       "file": "transparencia/index.html",

@@ -1,14 +1,15 @@
 {
  "algorithm": "sha256",
  "files": {
-  "404.html": "994299419b390fc0236633004116534ee91940290f696013b658e1d26fc5a028",
-  "artigos/arte-como-caminho-de-pertencimento-e-transformacao-social/index.html": "17e77b1ba3314009fa738a11f3fbaee7d9d5c83a7d4b7e86523abfd8bd7933d3",
-  "artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html": "5a8e30603ee36948c9c17b59fa5f3fc1a467fb609c69aff0ee43a611c4b96e60",
-  "artigos/parcerias-que-geram-transformacao-o-trabalho-do-gdecom-em-rede/index.html": "bb843d1f398be08e7e059546f2bf056ea5921737fee1b63220f1f519af7a3924",
-  "artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html": "fd055b472ba7a5120ec2ecee49ec387becfac0a45c12fe3e237729d82b22c30b",
-  "artigos/projetos-com-impacto-social-parcerias-que-fortalecem-comunidades/index.html": "575cc59a6bd225538e9cd733645258d2441ac3a35a45d4cfb129fb0cee692da6",
-  "artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html": "6ebf39254e0b93f334ee15d31f0408ec2ee01ab1535aa996bd1c1a9e149ff628",
-  "artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html": "6545067d14fb811d8558425b6d907f50ac327fe4dab7ecacc2c404718f93810a",
+  "404.html": "8b1c26b0bd6b17be36496169e75be5b203c09f0884c4dd7f9e826ef187ea4bb3",
+  "artigos/arte-como-caminho-de-pertencimento-e-transformacao-social/index.html": "b6611332fd2583116ff851f8b21fdf2b67fe757410f7a20497dfd73b87480231",
+  "artigos/atendimento-educacional-integrado-inclusao-aprendizagem-e-cuidado-no-territorio/index.html": "f62d7e9c759fc3a24fe1ee09e3ebba57b3cfc985ae86cf81e23f4e1863b3ca84",
+  "artigos/casa-dos-anjos-acolhimento-cuidado-e-afeto-para-adolescentes/index.html": "2be221f218ee3e7401c90af9ab2c27a1c07639ea2a81c9e236b1d485a7fe0fda",
+  "artigos/parcerias-que-geram-transformacao-o-trabalho-do-gdecom-em-rede/index.html": "112128d87a17abc46e30db2dc28c4e5d3184bbf2c4e44580aa7103b99c06e24c",
+  "artigos/programa-maior-cuidado-atencao-vinculo-e-protecao-no-cotidiano/index.html": "1825e77692db877a45d7613fc66ab44d4a6c777fbe3d3370d092c1c7629d576f",
+  "artigos/projetos-com-impacto-social-parcerias-que-fortalecem-comunidades/index.html": "ca1530943a23f3a092af8616b4a308871801af34732d882c1108798a571831fe",
+  "artigos/qualificacao-profissional-cursos-gratuitos-que-ampliam-oportunidades/index.html": "e56b62df0019338722bb324d77dafc4672d96456b6dc58b843bf6761127a99e8",
+  "artigos/scfv-para-adolescentes-de-15-a-17-anos-convivencia-escuta-e-protagonismo/index.html": "ba5fd7ae08e688b965399259c6cce256b5fc46a43d9c6c6ed44b937f65f5548b",
   "assets/gdecom/carrosseis.js": "9640ef260c493094445bb7d078c4ace7cba26ee585a38388ee544e11b2005659",
   "assets/gdecom/gdecom-custom.css": "6e02ff61e19311211e8676ad670a817d1e3a8cbcfc7170952e9eff015cc795c2",
   "assets/gdecom/lightbox.js": "7e0c42f9187adaaf6c6d9977bac3547f45e439065be1cbd4268ce3d448e14e0c",
@@ -58,12 +59,12 @@
   "assets/wp-includes/js/jquery/jquery-migrate.min.js": "5274f11e6fb32ae0cf2dfb9f8043272865c397a7c4223b4cfa7d50ea52fbde89",
   "assets/wp-includes/js/jquery/jquery.min.js": "cb6f2d32c49d1c2b25e9ffc9aaafa3f83075346c01bcd4ae6eb187392a4292cf",
   "assets/wp-includes/js/jquery/ui/core.min.js": "b7a27a4b4abfc300eaf7d9151afeef8df2663d98586e38f59f91bbe98ef30af7",
-  "fale-com-a-gente/index.html": "e9a68810e2789761333375ea5b2596626e730d3f45808cddf0298b23d41a50e4",
-  "historia/index.html": "1550f04dedc23e7d3534b2faee154bbaf74d43d16f95e40207751edd800be640",
-  "index.html": "ee6ab8a4141926bb2718b8c0dd1b2b340c55d904dc22a290b0db9f0533b5dfa1",
-  "politica-de-privacidade/index.html": "15962ea2a8da7efb8bda495cd8f3c5566a6d94d7c0bcb7143d6319417d6e1b3d",
-  "programas/creche-educacao-infantil/index.html": "0e4492fd515af24b4c1d7acc43b04a9353daf0b23adf7425c2ac0394714bc804",
-  "servico-de-convivencia/volei/index.html": "140c8eb20e7a66c6ab92624f2dda948e80f3b15b2ee4e93ff9b2765c9e1d9937",
-  "transparencia/index.html": "e99b4fd641e3f80fda105e8f6ac50c17601fb9bd85c2c5da9f9e5a282413795b"
+  "fale-com-a-gente/index.html": "437e37f9ee3fdcacf22f2e8d68d2b8163ccb6dac8a56c15e1ae24216b446854f",
+  "historia/index.html": "7e88ae25125b4a66723a504d30c48177e54a4a9cab796ce91c9e9185a9c4380c",
+  "index.html": "28ca6f1b7a6325596a9ad4cfac90f031ee9cbe2100852afb0fe67f242821a290",
+  "politica-de-privacidade/index.html": "74fbe94a4b8416794da4eb39a373745cc8bff25148b54629c53ac3070965b81e",
+  "programas/creche-educacao-infantil/index.html": "58fc66b0f117e1f0946c45dbc693e0ed972ede6f78f06651f6462684ada0c613",
+  "servico-de-convivencia/volei/index.html": "8b9458d2c0e3e0af17538b9804160e96ed42af130358341b6c408dfcf5fd8ff2",
+  "transparencia/index.html": "21f6e012b3132772074d2e4197b36c33cd717dd49ffd820e57cd2835d3829c2e"
  }
 }

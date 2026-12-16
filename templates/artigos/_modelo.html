@@ -253,7 +253,8 @@ badge.innerHTML = icon + 'Clique para ampliar';
 wrap.appendChild(badge);
 function openLb(){
 lastTrigger = wrap;
-lbImg.src = img.currentSrc || img.src;
+/* src, not currentSrc: srcset may serve a reduced WebP; the build keeps the full image in src */
+lbImg.src = img.src || img.currentSrc;
 lbImg.alt = img.alt || '';
 lbCap.textContent = img.alt || '';
 lb.classList.add('is-open');

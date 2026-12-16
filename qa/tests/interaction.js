@@ -209,9 +209,9 @@ async function homeDesktop(R, browser, origin, entry) {
 	// Program tabs: 7 tabs, each one (click and keyboard) highlights its own program, only one pressed
 	const tabs = pg.locator('.aba'); const n = await tabs.count();
 	R.check(`[${k}] programs: 8 tabs and 8 tiles`, n === 8 && (await pg.locator('#mosaico .tl').count()) === 8, { tabs: n });
-	// Casa dos Anjos (no photo): links to its Instagram in a new tab, safely, and says so
+	// Casa dos Anjos: photo card like the others, opens its own program page in the same tab
 	const casa = await pg.evaluate(() => { const a = [...document.querySelectorAll('#mosaico .tl')].find((t) => /Casa dos Anjos/.test(t.textContent)); return a && { href: a.href, target: a.target, rel: a.rel, aria: a.getAttribute('aria-label'), img: a.querySelectorAll('img').length, tab: [...document.querySelectorAll('.aba')].find((b) => b.textContent === 'Casa dos Anjos')?.dataset.i, i: a.dataset.i }; });
-	R.check(`[${k}] Casa dos Anjos card: Instagram in a new tab (noopener), no photo, tab in the same position`, !!casa && casa.href === 'https://www.instagram.com/casa.dos.anjos.gdecom/' && casa.target === '_blank' && /noopener/.test(casa.rel) && /Instagram/.test(casa.aria) && casa.img === 0 && casa.tab === casa.i, casa);
+	R.check(`[${k}] Casa dos Anjos card: opens its page in the same tab, with its photo, tab in the same position`, !!casa && /\/artigos\/casa-dos-anjos-acolhimento-cuidado-e-afeto-para-adolescentes\/index\.html$/.test(casa.href) && casa.target === '' && casa.aria === null && casa.img === 1 && casa.tab === casa.i, casa);
 	await mosaicChecks(R, pg, k);
 	const bad = [];
 	for (let i = 0; i < n; i++) {
